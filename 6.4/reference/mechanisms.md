@@ -2,7 +2,7 @@
 
 <!-- GENERATED: tools/build_reference.py; DO NOT EDIT -->
 
-结构化事实来源：`6.4/data/mechanisms/configuration-consumers.json`、`6.4/data/mechanisms/data-manager-formulas.json`、`6.4/data/mechanisms/strategy-attribute-tables.json`
+结构化事实来源：`6.4/data/mechanisms/configuration-consumers.json`、`6.4/data/mechanisms/data-manager-formulas.json`、`6.4/data/mechanisms/strategy-attribute-tables.json`、`6.4/data/mechanisms/tongchou-type2-chain.json`
 
 ## 洗隋6.4原生装备分类优先级与磁盘/运行时字段
 
@@ -5583,3 +5583,46 @@ ID: `mechanism.64.strategy-attribute-tables.9112`；状态: `canonical`；证据
 ## 6.4 策略模仿可用性与强化策略穿透的缺失确认
 
 ID: `mechanism.64.strategy-mimic-and-penetration.9112`；状态: `candidate`；证据: `static-verified`
+
+
+## 洗隋6.4 法术同仇 type=2 执行链与门语义
+
+ID: `mechanism.64.tongchou.type2-chain`；状态: `canonical`；证据: `static-verified`
+
+物理攻击后，引擎原生收集器会跑三圈：类型 0/1 建立候选表，类型 2 进入洗隋新增的执行体。执行体从槽 0x00 扫到 0xFF 找 camp==1 的我方单位，依次过 A 行名单、B 行名单、次数门，再算射程、过施法前置，最后调 0x0041CECC。A 门检查的是目标阵营，不是攻击者。
+
+1. `fn.64.tongchou.collector-wrapper`：入口：ecx=目标槽、栈=攻击者单位；三圈派发，i=1 的 xchg 改写栈参数
+2. `fn.64.tongchou.collector-body`：内层：校验存活与模式标志，按类型分派；type=2 不写候选表
+3. `fn.64.unit.camp-classifier`：A 门与扫描过滤共用：eax==1 表示我方
+4. `fn.64.effect.row-match`：A 行取策略号、B 行取次数上限
+5. `fn.64.strategy.range-check`：射程判定，失败则跳下一候选
+6. `fn.64.strategy.cast-precheck`：引擎自身施法前置（MP/状态）
+7. `fn.64.strategy.execute`：策略执行；成功后由调用方计数 +1
+
+计算规则：
+
+- `0x00438E78(目标槽 S, 攻击者单位 U)：i=0 用 U 跑类型 0；i=1 先把 S 换成单位再 xchg 改写 [ebp+8]，用该单位跑类型 1；i=2 不交换，仍用该单位跑类型 2。`
+- `type=2 体内 [ebp+8]==unit(S)（目标单位），[ebp-8]==S（目标槽），并在 0x0042E300 写入 [0x004916C8]。`
+- `0x0042E306 起 A 门：camp([ebp+8])==1（目标是友方）则退出，否则继续。`
+- `0x0042E317 起 B 门：把 [0x004916C8] 换成单位，camp==1 则退出；随后跳 0x0041A818 校验返回地址白名单。`
+- `0x0041A818 读 [ebp]->[+4] 得到 call 0x00438E78 的返回地址，只接受 0x0043DB97 与 0x0043ACFE。`
+- `执行体扫描 [0x004916EC] 从 0 到 0x100：0x004061F9 取单位，camp!=1 跳下一槽，否则进 A 行匹配。`
+- `A 行命中返回策略号并写入 [0x004916D8]；B 行命中把次数上限留在 eax 供计数门比较。`
+- `计数门比较 [0x520200+槽] 与上限，未达上限才进入射程判定与 0x0041CECC；成功后 [0x520200+槽] 加一。`
+- `回合末在 0x0044AF6A 处用 rep stosd 清空 0x00520200 起 0x100 字节。`
+
+边界：
+
+- A 门对象是目标而非攻击者：0x00438E96 的 xchg 已把 [ebp+8] 换成目标单位，任务书里“A=攻击者”的说法不成立。
+- 把 A 门改成 jne 会要求“目标必须是我方”，两个攻击点都会被堵死。
+- B 行必须同时包含施法者 DataID，否则 A 行命中也不会施法——两份名单是“与”关系。
+- 计数与原生 0x3B/0x71 不共享：[unit+0x23] 未被本链使用。
+
+补充说明：
+
+- 0x00505FDC 非 0 时收集器在 0x00438ED3 直接退出，实测战场内为 0。
+- 0x0043FF54 的值域使 0x3C..0xFA 扫描分支不可达，实际恒扫 0..0x3B。
+
+写入策略：
+
+本机制本身不含写入；落地改动见 patch.64.tongchou.real-range-and-count。

@@ -21890,6 +21890,93 @@
     "normalizedSha256": "C12D4DDAA9DD801FA4CC971F4F71AF51C02D8C03223B7EE613C12F7EA6B30A6E",
     "reason": "快照已掩去本机盘符/用户目录特征并统一 LF；item.sha256 保留原件哈希。"
    }
+  },
+  {
+   "id": "src.ccz64.tongchou.baseline-exe",
+   "path": "基底/洗隋/Ekd5_1.exe",
+   "sha256": "ABAFA1028AB177C8A561D56B548F0EECCF469753F241A460D6202FE636B0989F",
+   "sourceType": "sample-binary",
+   "usedFor": "洗隋6.4 同仇 type=2 修复基线（修复前）静态验证目标",
+   "published": false,
+   "verification": {
+    "kind": "identity-only",
+    "reason": "仅保存样本身份与原始SHA256；EXE 不发布。必须自备完全匹配的样本才能复核站点原字节，版本名不能代替画像。"
+   }
+  },
+  {
+   "id": "src.ccz64.tongchou.patched-exe",
+   "path": "基底/洗隋/Ekd5_1.exe",
+   "sha256": "9531425E4F0B74EB274B00154F3B083A27C3256A8924856D981F7B7C381E7235",
+   "sourceType": "sample-binary",
+   "usedFor": "洗隋6.4 同仇 type=2 修复目标态（打补丁后）身份记录",
+   "published": false,
+   "verification": {
+    "kind": "identity-only",
+    "reason": "仅保存目标态身份与SHA256；该 SHA 随后续改动变化，不得作为长期画像键。"
+   }
+  },
+  {
+   "id": "src.ccz64.tongchou.data-e5",
+   "path": "基底/洗隋/Data.e5",
+   "sha256": "EC884CD967C62DDC54BA58B14CD8500B20FB1814CC467B9CC5A92270091E91CF",
+   "sourceType": "sample-data",
+   "usedFor": "策略记录内存布局与施法范围字段的实测佐证",
+   "published": false,
+   "verification": {
+    "kind": "identity-only",
+    "reason": "仅登记数据文件身份与SHA256；原件不发布。"
+   }
+  },
+  {
+   "id": "src.ccz64.tongchou.evidence-20261127",
+   "path": "sources/evidence/tongchou-64-type2-chain.md",
+   "sha256": "1BAE9D32A2314E9C73B3FC848F0B78DA5DA974F9E6FB05030ADA4C8A9D846B85",
+   "sourceType": "reverse-engineering-evidence",
+   "usedFor": "站点字节、洞内反汇编、ABI、运行时观测与未验证项",
+   "published": true,
+   "verification": {
+    "kind": "repository-file",
+    "sha256": "1BAE9D32A2314E9C73B3FC848F0B78DA5DA974F9E6FB05030ADA4C8A9D846B85"
+   }
+  },
+  {
+   "id": "src.ccz64.tongchou.plan-doc",
+   "path": ".trae/documents/法术同仇-真实范围与真实次数-检查与修复.md",
+   "sha256": "FF67C31E0D05EE32507CEF4C86D1F480D4C0E1AF9C05CBA8A1E97D423537C24F",
+   "sourceType": "local-plan",
+   "usedFor": "修复计划原文；其 A 门语义判定已被本实体集否定",
+   "published": false,
+   "verification": {
+    "kind": "external-local",
+    "reason": "计划文档位于模组工作区，未纳入本仓库；SHA256 仅作身份记录。",
+    "sha256": "FF67C31E0D05EE32507CEF4C86D1F480D4C0E1AF9C05CBA8A1E97D423537C24F"
+   }
+  },
+  {
+   "id": "src.ccz64.tongchou.patch-tool",
+   "path": "交付/6.4洗隋-法术同仇/工具/修复_同仇真实范围与次数.py",
+   "sha256": "5278ADBE96D8377534E220E00F8EB951B886BA0F84FE9E110F4CC4ABB1B17818",
+   "sourceType": "first-party-tool",
+   "usedFor": "站点原字节、目标字节与洞内代码的生成源",
+   "published": false,
+   "verification": {
+    "kind": "external-local",
+    "reason": "补丁脚本位于模组工作区，未纳入本仓库；SHA256 仅作身份记录。",
+    "sha256": "5278ADBE96D8377534E220E00F8EB951B886BA0F84FE9E110F4CC4ABB1B17818"
+   }
+  },
+  {
+   "id": "src.ccz64.tongchou.probe-tool",
+   "path": "交付/6.4洗隋-法术同仇/工具/探针_同仇分阶段.py",
+   "sha256": "AD887919883861C836F176AFED0CF559BB07CAA6AD7EA5D212DD4A52F54E38E7",
+   "sourceType": "first-party-tool",
+   "usedFor": "八段分阶段探针的桩位、计数地址与判读树",
+   "published": false,
+   "verification": {
+    "kind": "external-local",
+    "reason": "探针脚本位于模组工作区，未纳入本仓库；SHA256 仅作身份记录。",
+    "sha256": "AD887919883861C836F176AFED0CF559BB07CAA6AD7EA5D212DD4A52F54E38E7"
+   }
   }
  ]
 }

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "entityType": "engine-profile",
+  "entries": [
+    {
+      "id": "profile.ccz64.xisui.tongchou-baseline",
+      "title": "洗隋6.4 同仇 type=2 修复基线画像（Ekd5_1.exe）",
+      "aliases": [
+        "ABAFA102",
+        "ccz-6.4-xisui",
+        "Ekd5_1.exe",
+        "64-tongchou-baseline"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "status": "canonical",
+      "evidence": "sample-verified",
+      "imageBase": "0x00400000",
+      "machine": "x86-pe32",
+      "sample": {
+        "file": "Ekd5_1.exe",
+        "sha256": "ABAFA1028AB177C8A561D56B548F0EECCF469753F241A460D6202FE636B0989F",
+        "size": 1145856
+      },
+      "sourceRefs": [
+        "src.ccz64.tongchou.baseline-exe",
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.data-e5"
+      ],
+      "addressPolicy": "只对该 SHA 的 Ekd5_1.exe 成立。同目录 Ekd5.exe（长度 1162240、SHA 91121D4B…）是另一二进制，收集器仍是原生两圈版本，地址与语义不得互相继承。本画像记录的是“已装泛用化补丁、未做同仇修复”的基线态；修复后的目标态 SHA 见 src.ccz64.tongchou.patched-exe，仅作身份，不得作为长期画像键。",
+      "sampleFingerprints": [
+        {
+          "sampleId": "洗隋6.4同仇基线",
+          "fileLengths": {
+            "Ekd5_1.exe": 1145856,
+            "Data.e5": 61379
+          },
+          "sha256": {
+            "Ekd5_1.exe": "ABAFA1028AB177C8A561D56B548F0EECCF469753F241A460D6202FE636B0989F",
+            "Data.e5": "EC884CD967C62DDC54BA58B14CD8500B20FB1814CC467B9CC5A92270091E91CF"
+          }
+        }
+      ],
+      "notes": [
+        "ImageBase 0x00400000，SizeOfImage 0x147000；.text 段 VA 0x00401000 对应文件偏移 0x00000400。",
+        "本画像下的站点字节、洞内代码与 ABI 见 src.ccz64.tongchou.evidence-20261127。"
+      ]
+    }
+  ]
+}

@@ -2,13 +2,17 @@
   "schemaVersion": 3,
   "structuredAuthority": "version-data-json",
   "generatedBy": "tools/build_index.py",
-  "entityCount": 1498,
+  "entityCount": 1513,
   "statusCounts": {
-    "candidate": 1075,
-    "canonical": 408,
+    "candidate": 1076,
+    "canonical": 422,
     "legacy-reference": 15
   },
   "structuredFiles": [
+    {
+      "path": "6.4/data/case-studies/tongchou-type2-case.json",
+      "sha256": "9306E6A3D1CFE8F327B16FA375A1B0718B04B4FF123E3B9437D6C8B2298369BC"
+    },
     {
       "path": "6.4/data/functions/effect-range-binding-functions.json",
       "sha256": "21D25D5CBE52D682EDC75241340AEE902AD3ECF6144B4A08426217B0596210BD"
@@ -24,6 +28,10 @@
     {
       "path": "6.4/data/functions/strategy-and-range-functions.json",
       "sha256": "F480DE73C5B37D268D567832FD5D890DE283C0A69C755269C8CAE9854D5131D5"
+    },
+    {
+      "path": "6.4/data/functions/tongchou-type2-functions.json",
+      "sha256": "C320CD99F4D756D0A45B043B0651190B8789B9EFD50C9C94FB2D838CB8AA542A"
     },
     {
       "path": "6.4/data/globals/effect-name-table.json",
@@ -46,8 +54,20 @@
       "sha256": "C7AB575C99E40DF1B5A18B514866B160454D7C681088E8BDDDB7997E35BF4537"
     },
     {
+      "path": "6.4/data/mechanisms/tongchou-type2-chain.json",
+      "sha256": "9FA4F3B13E75FBA47A005B47CAE8F55AF7D98FD662110938D728DA6A31556D08"
+    },
+    {
+      "path": "6.4/data/patches/tongchou-type2-fix.json",
+      "sha256": "5D27268752E582E0020BF1024FA099D26CCE59D1F9A2A290B467B9A01723F084"
+    },
+    {
       "path": "6.4/data/profiles/engine-profiles.json",
       "sha256": "5D037B0F402A4D0AC4523C9E0889E84F6AEB256D8CE948130221364917CC7E1D"
+    },
+    {
+      "path": "6.4/data/profiles/tongchou-baseline.json",
+      "sha256": "9FE368372B421A0885678B8F3199BBF2F8BA059B0349057938FCB67413977EA2"
     },
     {
       "path": "6.4/data/structures/data-manager-physical-tables.json",
@@ -1044,6 +1064,57 @@
   ],
   "entries": [
     {
+      "id": "case.64.tongchou.counterattack-only",
+      "entityType": "case-study",
+      "title": "同仇“只在被反击时触发”的定位与两次误判复盘",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "case.64.tongchou.counterattack-only",
+        "同仇“只在被反击时触发”的定位与两次误判复盘",
+        "被反击才触发",
+        "不反击不触发",
+        "同仇排障",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "把“友军攻击敌人时不触发、只有友军被反击时才触发”这一现象定位到具体指令，并给出可复核的修改面。",
+        "修复计划文档 法术同仇-真实范围与真实次数-检查与修复.md（判定 A 门方向写反）",
+        "基线样本 基底/洗隋/Ekd5_1.exe（SHA ABAFA102…989F）与原版对照样本 交付/6.4洗隋-法术同仇/Ekd5.exe.bak-原版",
+        "6.6 山贼知识库 0x435829调用点全集-攻击与反击路径.md 与 特技0x86-87-策略同仇敌忾-现行结论.md",
+        "先按计划把 0x0042E311 的 je 改成 jne，结果从“仅被反击触发”变成“完全不触发”，说明该判断对象不是攻击者。",
+        "与原版逐字节对比 0x00438E78：原生 3C 02 + 85 C0（两圈、i>=1 都交换），洗隋改成 3C 03 + 3C 01（三圈、仅 i==1 交换）。",
+        "由 0x00438E96 的 xchg 永久改写推出 type=2 的 [ebp+8] 是目标单位，A 门语义为“目标是友方就退出”，故 je 正确。",
+        "核对调用点：0x0043DB8C 与 0x0043ACF3 原版就有，均传 ecx=目标槽、栈=攻击者单位，非 MOD 新增。",
+        "确认 0x0042E2C8..0x0042E480 段（类型表、派发、执行体）在原版全是 90，整段由 MOD 手写。",
+        "确认 0x0041A78A / 0x0041A7B2 / 0x0041A818 三个洞原版也是 90，仅目标样本存在。",
+        "对照 6.6 记录：挂 0x45271E 会“只在反击时执行”，修法是改挂攻击本体 0x43DB4D；6.4 对应的攻击本体是 0x43DB27，而执行体已在同一函数的 0x43DB92 被调用。",
+        "用只读探针把 0x00438E83 / 0x00438ED5 / 0x00438F75 / 0x0042E317 / 0x0042E33D / 0x0042E36C / 0x0042E4F3 / 0x0042E52D 八点做成计数，用于区分“未进入”与“进门失败”。",
+        "A 门方向并未写反；两次误判分别为“把目标当攻击者”和“射程码取错字段（穿透范围 0x0D 与施法范围 0x0C 混淆）”。",
+        "策略记录在内存中的布局是 +0x0B 对象 / +0x0C 施法范围 / +0x0D 穿透 / +0x0E 消耗 / +0x0F 类型，与 Data.e5 文件顺序不同，载入时循环左移一位。",
+        "八点探针已装机核验通过，但“普通攻击是否追加”的实机读数尚未取得，故补丁配方保持 candidate。",
+        "看到“只有被反击才触发”，优先怀疑挂点落在攻击第二段而不是攻击本体；6.6 的 0x45271E 与 0x43DB4D 是同一类错误的现成对照。",
+        "存在 xchg 改写栈参数时，必须按“最后一次改写之后”的状态判定条件语义，不能按调用方压栈顺序推断。",
+        "读字段前先确认内存布局是否等于文件布局：本例 5 字节整体左移一位，直接用文件偏移会稳定取错一格。",
+        "改判定方向前先做一次“翻反验证”：若翻反后从“偶发”变“全无”，说明判定对象判断错了，应立即回滚而不是继续加码。",
+        "探针要把“是否进入函数”和“进入后在哪一门退出”分开计数，否则 0 值无法区分挂点问题与门槛问题。",
+        "mechanism.64.tongchou.type2-chain",
+        "patch.64.tongchou.real-range-and-count"
+      ],
+      "structuredDataPath": "6.4/data/case-studies/tongchou-type2-case.json",
+      "referencePath": "6.4/reference/case-studies.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.plan-doc",
+        "src.ccz64.tongchou.probe-tool",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
       "id": "case.65.anxi-data-package",
       "entityType": "case-study",
       "title": "安西军传 Data ModPackage",
@@ -1912,6 +1983,49 @@
       ]
     },
     {
+      "id": "fn.64.effect.row-match",
+      "entityType": "function",
+      "title": "特效行三槽匹配",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x004198BE",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.effect.row-match",
+        "特效行三槽匹配",
+        "0x004198BE",
+        "row-match",
+        "特效行",
+        "行基址 = 表 + 行号*8，逐字比较 3 个 word 名单；命中后取 byte[7] 作为效果值，并联合 0x00406610 与 0x00422DA8 做附加判定。",
+        "regparm(2)+stack",
+        "eax = 命中行的 byte[7]；0 表示未命中",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "活动特效表基址",
+        "单位 DataID",
+        "[esp+4] = 行号",
+        "[esp+8] = 匹配模式",
+        "A 行（0xA3）的 byte[7] 是策略号；B 行（0xA4）的 byte[7] 是次数上限。",
+        "名单里的 0x0400 是空槽占位。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
       "id": "fn.64.fatal-range-selector.9112",
       "entityType": "function",
       "title": "必杀范围选择器",
@@ -2420,6 +2534,402 @@
       "sourceRefs": [
         "src.dm.formulas.sample-64-20261102",
         "src.local.round101.report"
+      ]
+    },
+    {
+      "id": "fn.64.strategy.cast-precheck",
+      "entityType": "function",
+      "title": "策略施法前置判定",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00417AF6",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.strategy.cast-precheck",
+        "策略施法前置判定",
+        "0x00417AF6",
+        "cast-precheck",
+        "比较单位当前 MP 与策略消耗，并叠加状态类限制。",
+        "stack",
+        "eax = 1 可施法 / 0 不可",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "[esp+4] = 单位指针",
+        "[esp+8] = 策略号",
+        "引擎自身判定，外包一层可避免自行复刻 MP/状态规则。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.strategy.execute",
+      "entityType": "function",
+      "title": "策略执行本体",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0041CECC",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.strategy.execute",
+        "策略执行本体",
+        "0x0041CECC",
+        "strategy-execute",
+        "内部完成射程/前置判定与效果结算；不修改任何计数槽。",
+        "stack",
+        "无稳定返回值",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "[esp+4] = 策略号",
+        "[esp+8] = 施法者单位指针",
+        "[esp+0xC] = 目标单位指针",
+        "本体不自增计数，计数必须由调用方在确认成功后自行维护。",
+        "成功与否不能靠返回值判断，需要调用方自带前置判定。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.strategy.range-check",
+      "entityType": "function",
+      "title": "策略射程判定",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00412B30",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.strategy.range-check",
+        "策略射程判定",
+        "0x00412B30",
+        "range-check",
+        "按射程码取楔形模板，与施法者坐标和目标坐标做几何比较。",
+        "stack",
+        "al = 1 在范围内 / 0 不在",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "射程码",
+        "[esp+4] = 施法者单位指针",
+        "[esp+8] = 目标槽号",
+        "射程码来自 0x4D1400 模板索引；模板是方向性楔形，不是圆形距离。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.tongchou.collector-body",
+      "entityType": "function",
+      "title": "同仇候选收集体内层",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00438EB3",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.tongchou.collector-body",
+        "同仇候选收集体内层",
+        "0x00438EB3",
+        "collector-body",
+        "候选表 0x500EA5",
+        "先校验 unit(ecx) 存活与 [0x00505FDC]==0，再按 0x0043FF54 选扫描上界，逐槽过滤 [unit+0x0C]==2、跳过 [ebp+8]、按类型查 0x0042E2C8 分派表。",
+        "regparm(3)+stack",
+        "无返回值；类型 0/1 把命中槽号追加到 0x00500EA5，0xFF 终止",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "槽号",
+        "类型 0/1/2",
+        "[esp+4] = 本次参与单位指针",
+        "0x0043FF54 只返回 0/1，故 0x00438EE2 的 cmp cl,2 / jae 恒不成立，0x3C..0xFA 分支是死代码。",
+        "类型 2 的分派目标 0x0042E2D4 只有 xor eax,eax / ret，恒返回 0，所以 type=2 不会把候选写进 0x00500EA5——该表在 type=2 时只有终止符。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.tongchou.collector-wrapper",
+      "entityType": "function",
+      "title": "同仇收集器包装（三圈派发）",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00438E78",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.tongchou.collector-wrapper",
+        "同仇收集器包装（三圈派发）",
+        "0x00438E78",
+        "collector-wrapper",
+        "同仇三圈",
+        "ecx 传目标槽、栈传攻击者单位。i=0 不解引用；i=1 用 0x004061F9 把槽换成单位后 xchg 改写 [ebp+8]；i=2 复用 i=1 交换后的状态，因此 type=2 体内的 [ebp+8] 是目标单位。",
+        "regparm(1)+stack",
+        "无返回值；内部按类型 0/1/2 各调一次 0x00438EB3",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "目标槽号（低字节有效）",
+        "[esp+4] = 攻击者单位指针",
+        "原生版本只有 i=0..1 两圈且 i>=1 都交换；洗隋把 0x00438E86 由 3C 02 改为 3C 03、0x00438E8D 由 85 C0 改为 3C 01。",
+        "0x00438E96 的 xchg dword ptr [ebp+8], ecx 是永久改写，判定 type=2 参数必须考虑它。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.unit.camp-classifier",
+      "entityType": "function",
+      "title": "单位阵营归类",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00406710",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.unit.camp-classifier",
+        "单位阵营归类",
+        "0x00406710",
+        "camp",
+        "阵营查表 0x40672D",
+        "读 [ecx+5]，经表 0x0040672D 的 01 01 00 00 02 01 01 映射；原始 3 在 [0x00505F54]!=0 时先加一。",
+        "regparm(1)",
+        "eax：1=我方，0=敌方，2=原始 4",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "单位指针",
+        "原始 0/1/5/6 → 1；原始 2/3 → 0；原始 4 → 2。",
+        "同仇 A 门用 cmp eax,1 / je 退出，等价于“目标是友方就放弃”。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.unit.field-0c",
+      "entityType": "function",
+      "title": "单位 +0x0C 字节读取",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00418C90",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.unit.field-0c",
+        "单位 +0x0C 字节读取",
+        "0x00418C90",
+        "unit-0c",
+        "单条 movzx 后返回，无副作用。",
+        "regparm(1)",
+        "eax = [ecx+0x0C]（零扩展）",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "单位指针",
+        "收集器预筛要求该值等于 2；实测战场上我方与敌方多数单位均为 2。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.unit.hp-read",
+      "entityType": "function",
+      "title": "单位 HP 读取",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0041B500",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.unit.hp-read",
+        "单位 HP 读取",
+        "0x0041B500",
+        "hp-read",
+        "dword 读取，无钳制。",
+        "regparm(1)",
+        "eax = [ecx+0x10]",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "单位指针",
+        "收集器用 test eax,eax / je 判定“目标不可用”；HP 为 0 即提前退出。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.unit.player-owned-flag",
+      "entityType": "function",
+      "title": "单位是否玩家直属",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0043FF54",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.unit.player-owned-flag",
+        "单位是否玩家直属",
+        "0x0043FF54",
+        "player-owned",
+        "side",
+        "neg/sbb/inc 组合：仅当 [ecx+5]==0 时结果为 1。",
+        "regparm(1)",
+        "eax=1（[ecx+5]==0）或 0",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "单位指针",
+        "返回值域只有 {0,1}，任何 cmp 立即数 >=2 的分支都不可达。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ]
+    },
+    {
+      "id": "fn.64.unit.slot-to-unit",
+      "entityType": "function",
+      "title": "槽号转单位指针",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x004061F9",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "fn.64.unit.slot-to-unit",
+        "槽号转单位指针",
+        "0x004061F9",
+        "slot-to-unit",
+        "线性基址加步长，空槽返回的指针仍需自行判存活。",
+        "regparm(1)",
+        "ecx = 0x004A7B20 + 槽*0x30",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "va",
+        "static-verified",
+        "槽号",
+        "战场单位结构步长 0x30；[+4]=槽，[+5]=原始阵营，[+6]/[+7]=坐标，[+0x10]=HP。"
+      ],
+      "structuredDataPath": "6.4/data/functions/tongchou-type2-functions.json",
+      "referencePath": "6.4/reference/functions.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
       ]
     },
     {
@@ -22653,6 +23163,72 @@
       "sourceRefs": [
         "src.research.strategy-attribute-verification-20261111",
         "src.dm.formulas.sample-64-20261102"
+      ]
+    },
+    {
+      "id": "mechanism.64.tongchou.type2-chain",
+      "entityType": "mechanism",
+      "title": "洗隋6.4 法术同仇 type=2 执行链与门语义",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "mechanism.64.tongchou.type2-chain",
+        "洗隋6.4 法术同仇 type=2 执行链与门语义",
+        "0x0042E2F4",
+        "0x0042E311",
+        "同仇",
+        "法术同仇",
+        "type=2",
+        "被反击才触发",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "物理攻击后，引擎原生收集器会跑三圈：类型 0/1 建立候选表，类型 2 进入洗隋新增的执行体。执行体从槽 0x00 扫到 0xFF 找 camp==1 的我方单位，依次过 A 行名单、B 行名单、次数门，再算射程、过施法前置，最后调 0x0041CECC。A 门检查的是目标阵营，不是攻击者。",
+        "fn.64.tongchou.collector-wrapper",
+        "入口：ecx=目标槽、栈=攻击者单位；三圈派发，i=1 的 xchg 改写栈参数",
+        "fn.64.tongchou.collector-body",
+        "内层：校验存活与模式标志，按类型分派；type=2 不写候选表",
+        "fn.64.unit.camp-classifier",
+        "A 门与扫描过滤共用：eax==1 表示我方",
+        "fn.64.effect.row-match",
+        "A 行取策略号、B 行取次数上限",
+        "fn.64.strategy.range-check",
+        "射程判定，失败则跳下一候选",
+        "fn.64.strategy.cast-precheck",
+        "引擎自身施法前置（MP/状态）",
+        "fn.64.strategy.execute",
+        "策略执行；成功后由调用方计数 +1",
+        "0x00438E78(目标槽 S, 攻击者单位 U)：i=0 用 U 跑类型 0；i=1 先把 S 换成单位再 xchg 改写 [ebp+8]，用该单位跑类型 1；i=2 不交换，仍用该单位跑类型 2。",
+        "type=2 体内 [ebp+8]==unit(S)（目标单位），[ebp-8]==S（目标槽），并在 0x0042E300 写入 [0x004916C8]。",
+        "0x0042E306 起 A 门：camp([ebp+8])==1（目标是友方）则退出，否则继续。",
+        "0x0042E317 起 B 门：把 [0x004916C8] 换成单位，camp==1 则退出；随后跳 0x0041A818 校验返回地址白名单。",
+        "0x0041A818 读 [ebp]->[+4] 得到 call 0x00438E78 的返回地址，只接受 0x0043DB97 与 0x0043ACFE。",
+        "执行体扫描 [0x004916EC] 从 0 到 0x100：0x004061F9 取单位，camp!=1 跳下一槽，否则进 A 行匹配。",
+        "A 行命中返回策略号并写入 [0x004916D8]；B 行命中把次数上限留在 eax 供计数门比较。",
+        "计数门比较 [0x520200+槽] 与上限，未达上限才进入射程判定与 0x0041CECC；成功后 [0x520200+槽] 加一。",
+        "回合末在 0x0044AF6A 处用 rep stosd 清空 0x00520200 起 0x100 字节。",
+        "A 门对象是目标而非攻击者：0x00438E96 的 xchg 已把 [ebp+8] 换成目标单位，任务书里“A=攻击者”的说法不成立。",
+        "把 A 门改成 jne 会要求“目标必须是我方”，两个攻击点都会被堵死。",
+        "B 行必须同时包含施法者 DataID，否则 A 行命中也不会施法——两份名单是“与”关系。",
+        "计数与原生 0x3B/0x71 不共享：[unit+0x23] 未被本链使用。",
+        "本机制本身不含写入；落地改动见 patch.64.tongchou.real-range-and-count。",
+        "0x00505FDC 非 0 时收集器在 0x00438ED3 直接退出，实测战场内为 0。",
+        "0x0043FF54 的值域使 0x3C..0xFA 扫描分支不可达，实际恒扫 0..0x3B。",
+        "fn.64.unit.player-owned-flag",
+        "fn.64.unit.field-0c",
+        "fn.64.unit.slot-to-unit",
+        "fn.64.unit.hp-read"
+      ],
+      "structuredDataPath": "6.4/data/mechanisms/tongchou-type2-chain.json",
+      "referencePath": "6.4/reference/mechanisms.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe",
+        "src.ccz64.tongchou.data-e5"
       ]
     },
     {
@@ -46296,6 +46872,95 @@
       ]
     },
     {
+      "id": "patch.64.tongchou.real-range-and-count",
+      "entityType": "patch-recipe",
+      "title": "同仇 type=2：真实射程、专用次数与目标来源改造",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0042E449",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "patch.64.tongchou.real-range-and-count",
+        "同仇 type=2：真实射程、专用次数与目标来源改造",
+        "0x0042E449",
+        "0x0042E42D",
+        "0x0042E460",
+        "0x0044AF6A",
+        "0x0042E34A",
+        "同仇修复",
+        "tongchou-fix",
+        "0x0042E4D0",
+        "0x0042E680",
+        "0x0042E560",
+        "0x0042E5A0",
+        "0x0042E5C0",
+        "6.4",
+        "profile.ccz64.xisui.tongchou-baseline",
+        "hook",
+        "候选配方，禁止自动写入。所有站点 expectedBytes 均取自基线样本 ABAFA102…989F 实测字节，写入前必须逐站点比对；洞区必须全为 90/CC。",
+        "va",
+        "static-verified",
+        "施法跳板",
+        "instruction-prefix-terminal-transfer",
+        "计数门跳板",
+        "计数+1跳板",
+        "清零跳板",
+        "C 门跳板",
+        "施法洞",
+        "function-entry-prefix",
+        "C 门洞",
+        "计数门洞",
+        "计数+1洞",
+        "清零洞",
+        "成功后经 0x0042E460 计数，再回 0x0042E469 取下一候选；失败直接 0x0042E469",
+        "0x0042E4F3 call 0x00412B30 射程判定",
+        "0x0042E512 call 0x00417AF6 施法前置",
+        "0x0042E52D call 0x0041CECC 策略执行",
+        "0x0042E560 计数门洞 -> 0x0042E438",
+        "0x0042E5A0 计数 +1 洞 -> 0x0042E469",
+        "0x0042E5C0 清零洞 -> 0x0044AF73",
+        "0x0042E680 C 门洞 -> 0x0042E36C",
+        "洞内沿用引擎既有约定：0x00412B30(ret 8)、0x00417AF6(ret 8)、0x0041CECC(ret 0xC)；洞内不改动 ebp 帧",
+        "5 个站点：0x0042E449(6B)、0x0042E42D(11B)、0x0042E460(9B)、0x0044AF6A(6B)、0x0042E34A(34B)",
+        "5 个洞：施法洞0x0042E4D0(108B)、C 门洞0x0042E680(57B)、计数门洞0x0042E560(27B)、计数+1洞0x0042E5A0(21B)、清零洞0x0042E5C0(26B)",
+        "全部洞位于 0x0042E4C9..0x0042E6FF 的原生 NOP/INT3 区，无外部分支进入",
+        "不修改策略记录任何字段：旧方案把 +0x0C 临时改成 3，本配方改为读 +0x0C 的真实值作为射程码，全程只读。",
+        "0x00520300",
+        "0x0042E5E0",
+        "0x14",
+        "cnt0 0x00438E83 进收集器",
+        "cnt1 0x00438ED5 提前退出（目标 HP=0 或 [0x00505FDC]!=0）",
+        "cnt2 0x00438F75 进入执行体",
+        "cnt3 0x0042E317 A 门通过",
+        "cnt4 0x0042E33D B 门 + 返回地址白名单通过",
+        "cnt5 0x0042E36C C 门通过",
+        "cnt6 0x0042E4F3 开始射程判定",
+        "cnt7 0x0042E52D 真正施法",
+        "桩区 0x0042E5E0..0x0042E67F 恰好止于常驻 C 门洞 0x0042E680 之前，不得再加桩。",
+        "status=candidate：只完成静态复核与探针装机核验，未取得“普通攻击且敌人不反击时是否追加”的实机读数。",
+        "策略号取自 A 行 byte[7]、次数上限取自 B 行 byte[7]；两份名单都必须包含施法者 DataID。",
+        "mechanism.64.tongchou.type2-chain"
+      ],
+      "structuredDataPath": "6.4/data/patches/tongchou-type2-fix.json",
+      "referencePath": "6.4/reference/patches.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.baseline-exe",
+        "src.ccz64.tongchou.patched-exe",
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.patch-tool",
+        "src.ccz64.tongchou.probe-tool",
+        "src.ccz64.tongchou.plan-doc"
+      ]
+    },
+    {
       "id": "patch.65.attack-dispatch-hook",
       "entityType": "patch-recipe",
       "title": "攻击范围分派 Hook",
@@ -49472,6 +50137,40 @@
         "src.data-manager64.profile64",
         "src.data-manager64.consumers64",
         "src.data-manager64.report64-final"
+      ]
+    },
+    {
+      "id": "profile.ccz64.xisui.tongchou-baseline",
+      "entityType": "engine-profile",
+      "title": "洗隋6.4 同仇 type=2 修复基线画像（Ekd5_1.exe）",
+      "versions": [
+        "6.4"
+      ],
+      "profile": null,
+      "status": "canonical",
+      "evidence": "sample-verified",
+      "address": null,
+      "searchTerms": [
+        "profile.ccz64.xisui.tongchou-baseline",
+        "洗隋6.4 同仇 type=2 修复基线画像（Ekd5_1.exe）",
+        "ABAFA102",
+        "ccz-6.4-xisui",
+        "Ekd5_1.exe",
+        "64-tongchou-baseline",
+        "6.4",
+        "0x00400000",
+        "x86-pe32",
+        "只对该 SHA 的 Ekd5_1.exe 成立。同目录 Ekd5.exe（长度 1162240、SHA 91121D4B…）是另一二进制，收集器仍是原生两圈版本，地址与语义不得互相继承。本画像记录的是“已装泛用化补丁、未做同仇修复”的基线态；修复后的目标态 SHA 见 src.ccz64.tongchou.patched-exe，仅作身份，不得作为长期画像键。",
+        "洗隋6.4同仇基线",
+        "ImageBase 0x00400000，SizeOfImage 0x147000；.text 段 VA 0x00401000 对应文件偏移 0x00000400。",
+        "本画像下的站点字节、洞内代码与 ABI 见 src.ccz64.tongchou.evidence-20261127。"
+      ],
+      "structuredDataPath": "6.4/data/profiles/tongchou-baseline.json",
+      "referencePath": "6.4/reference/profiles.md",
+      "sourceRefs": [
+        "src.ccz64.tongchou.baseline-exe",
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.data-e5"
       ]
     },
     {

@@ -2,7 +2,7 @@
 
 <!-- GENERATED: tools/build_reference.py; DO NOT EDIT -->
 
-结构化事实来源：`6.4/data/functions/effect-range-binding-functions.json`、`6.4/data/functions/engine-effect-assignment.json`、`6.4/data/functions/reclassified-64.json`、`6.4/data/functions/strategy-and-range-functions.json`
+结构化事实来源：`6.4/data/functions/effect-range-binding-functions.json`、`6.4/data/functions/engine-effect-assignment.json`、`6.4/data/functions/reclassified-64.json`、`6.4/data/functions/strategy-and-range-functions.json`、`6.4/data/functions/tongchou-type2-functions.json`
 
 | 函数 | 地址 | 调用约定/输入 | 返回 | 含义 | 状态/证据 |
 |---|---|---|---|---|---|
@@ -29,6 +29,17 @@
 | `fn.64.strategy-animation-tier.9112` 策略演出类型拓展 | `0x401dff` (va) | thiscall/ECX 或 cdecl，按函数体实际压栈；详见 semantics; 见 semantics | 见 semantics | 策略演出类型拓展：record=0x484002(策略ID)；t=0x418C90(record)=byte[record+0xC]（动画模板）；返回 0x41CE8B(t, 2)，即同一张 0x41CEAB 表也用于策略动画模板升级。 | `candidate` / `static-verified` |
 | `fn.64.fatal-range-selector.9112` 必杀范围选择器 | `0x43f8c0` (va) | thiscall/ECX 或 cdecl，按函数体实际压栈；详见 semantics; 见 semantics | 见 semantics | 必杀范围选择：默认取 byte[record+0xC]（0x4A7510+id×0x10 的必杀记录）；全局 0x4CE7CC==unit 且 0x500E9A==2 时改取 0x41E918(0x500E9B)+0xC；再经 0x4E4000/0x417A35 做范围拓展与在范围内敌人检测；0x423FE8(unit,0x20) 置位返回 −1/0x0B。 | `candidate` / `static-verified` |
 | `fn.64.attack-range-wrapper.9112` 攻击/必杀范围包装 | `0x417a35` (va) | thiscall/ECX 或 cdecl，按函数体实际压栈；详见 semantics; 见 semantics | 见 semantics | 攻击/必杀范围包装：al=范围值；若 al==0xFF 先经 0x40658F→0x406610→0x41B782→0x44F9A0 取默认；随后 0x41CE8B(范围值, 1) 返回拓展后的范围等级。 | `candidate` / `static-verified` |
+| `fn.64.tongchou.collector-wrapper` 同仇收集器包装（三圈派发） | `0x00438E78` (va) | regparm(1)+stack; ecx=目标槽号（低字节有效）; stack: [esp+4] = 攻击者单位指针; callee cleanup 4 bytes | 无返回值；内部按类型 0/1/2 各调一次 0x00438EB3 | ecx 传目标槽、栈传攻击者单位。i=0 不解引用；i=1 用 0x004061F9 把槽换成单位后 xchg 改写 [ebp+8]；i=2 复用 i=1 交换后的状态，因此 type=2 体内的 [ebp+8] 是目标单位。 | `canonical` / `static-verified` |
+| `fn.64.tongchou.collector-body` 同仇候选收集体内层 | `0x00438EB3` (va) | regparm(3)+stack; ecx=槽号, eax=类型 0/1/2; stack: [esp+4] = 本次参与单位指针; callee cleanup 4 bytes | 无返回值；类型 0/1 把命中槽号追加到 0x00500EA5，0xFF 终止 | 先校验 unit(ecx) 存活与 [0x00505FDC]==0，再按 0x0043FF54 选扫描上界，逐槽过滤 [unit+0x0C]==2、跳过 [ebp+8]、按类型查 0x0042E2C8 分派表。 | `canonical` / `static-verified` |
+| `fn.64.unit.camp-classifier` 单位阵营归类 | `0x00406710` (va) | regparm(1); ecx=单位指针; callee cleanup 0 bytes | eax：1=我方，0=敌方，2=原始 4 | 读 [ecx+5]，经表 0x0040672D 的 01 01 00 00 02 01 01 映射；原始 3 在 [0x00505F54]!=0 时先加一。 | `canonical` / `static-verified` |
+| `fn.64.unit.player-owned-flag` 单位是否玩家直属 | `0x0043FF54` (va) | regparm(1); ecx=单位指针; callee cleanup 0 bytes | eax=1（[ecx+5]==0）或 0 | neg/sbb/inc 组合：仅当 [ecx+5]==0 时结果为 1。 | `canonical` / `static-verified` |
+| `fn.64.unit.field-0c` 单位 +0x0C 字节读取 | `0x00418C90` (va) | regparm(1); ecx=单位指针; callee cleanup 0 bytes | eax = [ecx+0x0C]（零扩展） | 单条 movzx 后返回，无副作用。 | `canonical` / `static-verified` |
+| `fn.64.effect.row-match` 特效行三槽匹配 | `0x004198BE` (va) | regparm(2)+stack; edx=活动特效表基址, eax=单位 DataID; stack: [esp+4] = 行号, [esp+8] = 匹配模式; callee cleanup 8 bytes | eax = 命中行的 byte[7]；0 表示未命中 | 行基址 = 表 + 行号*8，逐字比较 3 个 word 名单；命中后取 byte[7] 作为效果值，并联合 0x00406610 与 0x00422DA8 做附加判定。 | `canonical` / `static-verified` |
+| `fn.64.unit.slot-to-unit` 槽号转单位指针 | `0x004061F9` (va) | regparm(1); ecx=槽号; callee cleanup 0 bytes | ecx = 0x004A7B20 + 槽*0x30 | 线性基址加步长，空槽返回的指针仍需自行判存活。 | `canonical` / `static-verified` |
+| `fn.64.unit.hp-read` 单位 HP 读取 | `0x0041B500` (va) | regparm(1); ecx=单位指针; callee cleanup 0 bytes | eax = [ecx+0x10] | dword 读取，无钳制。 | `canonical` / `static-verified` |
+| `fn.64.strategy.range-check` 策略射程判定 | `0x00412B30` (va) | stack; eax=射程码; stack: [esp+4] = 施法者单位指针, [esp+8] = 目标槽号; callee cleanup 8 bytes | al = 1 在范围内 / 0 不在 | 按射程码取楔形模板，与施法者坐标和目标坐标做几何比较。 | `canonical` / `static-verified` |
+| `fn.64.strategy.cast-precheck` 策略施法前置判定 | `0x00417AF6` (va) | stack; stack: [esp+4] = 单位指针, [esp+8] = 策略号; callee cleanup 8 bytes | eax = 1 可施法 / 0 不可 | 比较单位当前 MP 与策略消耗，并叠加状态类限制。 | `canonical` / `static-verified` |
+| `fn.64.strategy.execute` 策略执行本体 | `0x0041CECC` (va) | stack; stack: [esp+4] = 策略号, [esp+8] = 施法者单位指针, [esp+0xC] = 目标单位指针; callee cleanup 12 bytes | 无稳定返回值 | 内部完成射程/前置判定与效果结算；不修改任何计数槽。 | `canonical` / `static-verified` |
 
 ## ABI与使用边界
 
@@ -38,3 +49,19 @@
 - `fn.64.xisui.assignment-reader`（画像 `profile.ccz64.xisui.9112`）：原始读取器不以selector255短路；洗隋有效行仅0..179，3890仅0..254，255可能越界，不能作为通用禁用协议。
 - `fn.64.xisui.assignment-id-writer`（画像 `profile.ccz64.xisui.9112`）：408839为实际写段，408865为函数尾，不是函数入口或N写入口。
 - `fn.64.xisui.job-selector-match`（画像 `profile.ccz64.xisui.9112`）：内部40687C族函数：洗隋cdecl，由调用者清理栈；3890 ret4，由被调清理栈。同地址并不保证相同ABI。
+- `fn.64.tongchou.collector-wrapper`（画像 `profile.ccz64.xisui.tongchou-baseline`）：原生版本只有 i=0..1 两圈且 i>=1 都交换；洗隋把 0x00438E86 由 3C 02 改为 3C 03、0x00438E8D 由 85 C0 改为 3C 01。
+- `fn.64.tongchou.collector-wrapper`（画像 `profile.ccz64.xisui.tongchou-baseline`）：0x00438E96 的 xchg dword ptr [ebp+8], ecx 是永久改写，判定 type=2 参数必须考虑它。
+- `fn.64.tongchou.collector-body`（画像 `profile.ccz64.xisui.tongchou-baseline`）：0x0043FF54 只返回 0/1，故 0x00438EE2 的 cmp cl,2 / jae 恒不成立，0x3C..0xFA 分支是死代码。
+- `fn.64.tongchou.collector-body`（画像 `profile.ccz64.xisui.tongchou-baseline`）：类型 2 的分派目标 0x0042E2D4 只有 xor eax,eax / ret，恒返回 0，所以 type=2 不会把候选写进 0x00500EA5——该表在 type=2 时只有终止符。
+- `fn.64.unit.camp-classifier`（画像 `profile.ccz64.xisui.tongchou-baseline`）：原始 0/1/5/6 → 1；原始 2/3 → 0；原始 4 → 2。
+- `fn.64.unit.camp-classifier`（画像 `profile.ccz64.xisui.tongchou-baseline`）：同仇 A 门用 cmp eax,1 / je 退出，等价于“目标是友方就放弃”。
+- `fn.64.unit.player-owned-flag`（画像 `profile.ccz64.xisui.tongchou-baseline`）：返回值域只有 {0,1}，任何 cmp 立即数 >=2 的分支都不可达。
+- `fn.64.unit.field-0c`（画像 `profile.ccz64.xisui.tongchou-baseline`）：收集器预筛要求该值等于 2；实测战场上我方与敌方多数单位均为 2。
+- `fn.64.effect.row-match`（画像 `profile.ccz64.xisui.tongchou-baseline`）：A 行（0xA3）的 byte[7] 是策略号；B 行（0xA4）的 byte[7] 是次数上限。
+- `fn.64.effect.row-match`（画像 `profile.ccz64.xisui.tongchou-baseline`）：名单里的 0x0400 是空槽占位。
+- `fn.64.unit.slot-to-unit`（画像 `profile.ccz64.xisui.tongchou-baseline`）：战场单位结构步长 0x30；[+4]=槽，[+5]=原始阵营，[+6]/[+7]=坐标，[+0x10]=HP。
+- `fn.64.unit.hp-read`（画像 `profile.ccz64.xisui.tongchou-baseline`）：收集器用 test eax,eax / je 判定“目标不可用”；HP 为 0 即提前退出。
+- `fn.64.strategy.range-check`（画像 `profile.ccz64.xisui.tongchou-baseline`）：射程码来自 0x4D1400 模板索引；模板是方向性楔形，不是圆形距离。
+- `fn.64.strategy.cast-precheck`（画像 `profile.ccz64.xisui.tongchou-baseline`）：引擎自身判定，外包一层可避免自行复刻 MP/状态规则。
+- `fn.64.strategy.execute`（画像 `profile.ccz64.xisui.tongchou-baseline`）：本体不自增计数，计数必须由调用方在确认成功后自行维护。
+- `fn.64.strategy.execute`（画像 `profile.ccz64.xisui.tongchou-baseline`）：成功与否不能靠返回值判断，需要调用方自带前置判定。

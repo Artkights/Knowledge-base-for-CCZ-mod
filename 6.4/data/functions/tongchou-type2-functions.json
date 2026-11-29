@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "entityType": "function",
+  "entries": [
+    {
+      "id": "fn.64.tongchou.collector-wrapper",
+      "title": "同仇收集器包装（三圈派发）",
+      "aliases": [
+        "0x00438E78",
+        "collector-wrapper",
+        "同仇三圈"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00438E78",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(1)+stack",
+      "abi": {
+        "registers": {
+          "ecx": "目标槽号（低字节有效）"
+        },
+        "stackArguments": [
+          "[esp+4] = 攻击者单位指针"
+        ],
+        "calleeCleanup": 4
+      },
+      "returns": "无返回值；内部按类型 0/1/2 各调一次 0x00438EB3",
+      "semantics": "ecx 传目标槽、栈传攻击者单位。i=0 不解引用；i=1 用 0x004061F9 把槽换成单位后 xchg 改写 [ebp+8]；i=2 复用 i=1 交换后的状态，因此 type=2 体内的 [ebp+8] 是目标单位。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "原生版本只有 i=0..1 两圈且 i>=1 都交换；洗隋把 0x00438E86 由 3C 02 改为 3C 03、0x00438E8D 由 85 C0 改为 3C 01。",
+        "0x00438E96 的 xchg dword ptr [ebp+8], ecx 是永久改写，判定 type=2 参数必须考虑它。"
+      ]
+    },
+    {
+      "id": "fn.64.tongchou.collector-body",
+      "title": "同仇候选收集体内层",
+      "aliases": [
+        "0x00438EB3",
+        "collector-body",
+        "候选表 0x500EA5"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00438EB3",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(3)+stack",
+      "abi": {
+        "registers": {
+          "ecx": "槽号",
+          "eax": "类型 0/1/2"
+        },
+        "stackArguments": [
+          "[esp+4] = 本次参与单位指针"
+        ],
+        "calleeCleanup": 4
+      },
+      "returns": "无返回值；类型 0/1 把命中槽号追加到 0x00500EA5，0xFF 终止",
+      "semantics": "先校验 unit(ecx) 存活与 [0x00505FDC]==0，再按 0x0043FF54 选扫描上界，逐槽过滤 [unit+0x0C]==2、跳过 [ebp+8]、按类型查 0x0042E2C8 分派表。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "0x0043FF54 只返回 0/1，故 0x00438EE2 的 cmp cl,2 / jae 恒不成立，0x3C..0xFA 分支是死代码。",
+        "类型 2 的分派目标 0x0042E2D4 只有 xor eax,eax / ret，恒返回 0，所以 type=2 不会把候选写进 0x00500EA5——该表在 type=2 时只有终止符。"
+      ]
+    },
+    {
+      "id": "fn.64.unit.camp-classifier",
+      "title": "单位阵营归类",
+      "aliases": [
+        "0x00406710",
+        "camp",
+        "阵营查表 0x40672D"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00406710",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(1)",
+      "abi": {
+        "registers": {
+          "ecx": "单位指针"
+        },
+        "stackArguments": [],
+        "calleeCleanup": 0
+      },
+      "returns": "eax：1=我方，0=敌方，2=原始 4",
+      "semantics": "读 [ecx+5]，经表 0x0040672D 的 01 01 00 00 02 01 01 映射；原始 3 在 [0x00505F54]!=0 时先加一。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "原始 0/1/5/6 → 1；原始 2/3 → 0；原始 4 → 2。",
+        "同仇 A 门用 cmp eax,1 / je 退出，等价于“目标是友方就放弃”。"
+      ]
+    },
+    {
+      "id": "fn.64.unit.player-owned-flag",
+      "title": "单位是否玩家直属",
+      "aliases": [
+        "0x0043FF54",
+        "player-owned",
+        "side"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0043FF54",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(1)",
+      "abi": {
+        "registers": {
+          "ecx": "单位指针"
+        },
+        "stackArguments": [],
+        "calleeCleanup": 0
+      },
+      "returns": "eax=1（[ecx+5]==0）或 0",
+      "semantics": "neg/sbb/inc 组合：仅当 [ecx+5]==0 时结果为 1。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "返回值域只有 {0,1}，任何 cmp 立即数 >=2 的分支都不可达。"
+      ]
+    },
+    {
+      "id": "fn.64.unit.field-0c",
+      "title": "单位 +0x0C 字节读取",
+      "aliases": [
+        "0x00418C90",
+        "unit-0c"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00418C90",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(1)",
+      "abi": {
+        "registers": {
+          "ecx": "单位指针"
+        },
+        "stackArguments": [],
+        "calleeCleanup": 0
+      },
+      "returns": "eax = [ecx+0x0C]（零扩展）",
+      "semantics": "单条 movzx 后返回，无副作用。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "收集器预筛要求该值等于 2；实测战场上我方与敌方多数单位均为 2。"
+      ]
+    },
+    {
+      "id": "fn.64.effect.row-match",
+      "title": "特效行三槽匹配",
+      "aliases": [
+        "0x004198BE",
+        "row-match",
+        "特效行"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x004198BE",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(2)+stack",
+      "abi": {
+        "registers": {
+          "edx": "活动特效表基址",
+          "eax": "单位 DataID"
+        },
+        "stackArguments": [
+          "[esp+4] = 行号",
+          "[esp+8] = 匹配模式"
+        ],
+        "calleeCleanup": 8
+      },
+      "returns": "eax = 命中行的 byte[7]；0 表示未命中",
+      "semantics": "行基址 = 表 + 行号*8，逐字比较 3 个 word 名单；命中后取 byte[7] 作为效果值，并联合 0x00406610 与 0x00422DA8 做附加判定。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "A 行（0xA3）的 byte[7] 是策略号；B 行（0xA4）的 byte[7] 是次数上限。",
+        "名单里的 0x0400 是空槽占位。"
+      ]
+    },
+    {
+      "id": "fn.64.unit.slot-to-unit",
+      "title": "槽号转单位指针",
+      "aliases": [
+        "0x004061F9",
+        "slot-to-unit"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x004061F9",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(1)",
+      "abi": {
+        "registers": {
+          "ecx": "槽号"
+        },
+        "stackArguments": [],
+        "calleeCleanup": 0
+      },
+      "returns": "ecx = 0x004A7B20 + 槽*0x30",
+      "semantics": "线性基址加步长，空槽返回的指针仍需自行判存活。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "战场单位结构步长 0x30；[+4]=槽，[+5]=原始阵营，[+6]/[+7]=坐标，[+0x10]=HP。"
+      ]
+    },
+    {
+      "id": "fn.64.unit.hp-read",
+      "title": "单位 HP 读取",
+      "aliases": [
+        "0x0041B500",
+        "hp-read"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0041B500",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "regparm(1)",
+      "abi": {
+        "registers": {
+          "ecx": "单位指针"
+        },
+        "stackArguments": [],
+        "calleeCleanup": 0
+      },
+      "returns": "eax = [ecx+0x10]",
+      "semantics": "dword 读取，无钳制。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "收集器用 test eax,eax / je 判定“目标不可用”；HP 为 0 即提前退出。"
+      ]
+    },
+    {
+      "id": "fn.64.strategy.range-check",
+      "title": "策略射程判定",
+      "aliases": [
+        "0x00412B30",
+        "range-check"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00412B30",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "stack",
+      "abi": {
+        "registers": {
+          "eax": "射程码"
+        },
+        "stackArguments": [
+          "[esp+4] = 施法者单位指针",
+          "[esp+8] = 目标槽号"
+        ],
+        "calleeCleanup": 8
+      },
+      "returns": "al = 1 在范围内 / 0 不在",
+      "semantics": "按射程码取楔形模板，与施法者坐标和目标坐标做几何比较。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "射程码来自 0x4D1400 模板索引；模板是方向性楔形，不是圆形距离。"
+      ]
+    },
+    {
+      "id": "fn.64.strategy.cast-precheck",
+      "title": "策略施法前置判定",
+      "aliases": [
+        "0x00417AF6",
+        "cast-precheck"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x00417AF6",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "stack",
+      "abi": {
+        "registers": {},
+        "stackArguments": [
+          "[esp+4] = 单位指针",
+          "[esp+8] = 策略号"
+        ],
+        "calleeCleanup": 8
+      },
+      "returns": "eax = 1 可施法 / 0 不可",
+      "semantics": "比较单位当前 MP 与策略消耗，并叠加状态类限制。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "引擎自身判定，外包一层可避免自行复刻 MP/状态规则。"
+      ]
+    },
+    {
+      "id": "fn.64.strategy.execute",
+      "title": "策略执行本体",
+      "aliases": [
+        "0x0041CECC",
+        "strategy-execute"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.tongchou-baseline",
+      "status": "canonical",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0041CECC",
+        "profile": "profile.ccz64.xisui.tongchou-baseline",
+        "evidence": "static-verified"
+      },
+      "callingConvention": "stack",
+      "abi": {
+        "registers": {},
+        "stackArguments": [
+          "[esp+4] = 策略号",
+          "[esp+8] = 施法者单位指针",
+          "[esp+0xC] = 目标单位指针"
+        ],
+        "calleeCleanup": 12
+      },
+      "returns": "无稳定返回值",
+      "semantics": "内部完成射程/前置判定与效果结算；不修改任何计数槽。",
+      "sourceRefs": [
+        "src.ccz64.tongchou.evidence-20261127",
+        "src.ccz64.tongchou.baseline-exe"
+      ],
+      "notes": [
+        "本体不自增计数，计数必须由调用方在确认成功后自行维护。",
+        "成功与否不能靠返回值判断，需要调用方自带前置判定。"
+      ]
+    }
+  ]
+}

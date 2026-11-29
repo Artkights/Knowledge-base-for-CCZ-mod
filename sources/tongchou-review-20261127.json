@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-27",
+  "baselineCommit": "c2f2824b788d854efa28ae9308ed40d0d7772a65",
+  "scope": "洗隋6.4 法术同仇 type=2 执行链、门语义、补丁配方与排障案例",
+  "method": "基线样本逐字节比对 + capstone 反汇编 + 与 6.6 知识库交叉对照 + 只读进程探针装机核验",
+  "documentCount": 6,
+  "entries": [
+    {
+      "path": "6.4/data/profiles/tongchou-baseline.json",
+      "sha256": "9FE368372B421A0885678B8F3199BBF2F8BA059B0349057938FCB67413977EA2",
+      "disposition": "new-entities",
+      "targetIds": [
+        "profile.ccz64.xisui.tongchou-baseline"
+      ],
+      "reason": "新增洗隋6.4 Ekd5_1.exe 基线画像，明确与 Ekd5.exe(91121D4B) 不共享地址与语义。"
+    },
+    {
+      "path": "6.4/data/functions/tongchou-type2-functions.json",
+      "sha256": "C320CD99F4D756D0A45B043B0651190B8789B9EFD50C9C94FB2D838CB8AA542A",
+      "disposition": "new-entities",
+      "targetIds": [
+        "fn.64.tongchou.collector-wrapper",
+        "fn.64.tongchou.collector-body",
+        "fn.64.unit.camp-classifier",
+        "fn.64.unit.player-owned-flag",
+        "fn.64.unit.field-0c",
+        "fn.64.effect.row-match",
+        "fn.64.unit.slot-to-unit",
+        "fn.64.unit.hp-read",
+        "fn.64.strategy.range-check",
+        "fn.64.strategy.cast-precheck",
+        "fn.64.strategy.execute"
+      ],
+      "reason": "新增收集器包装/内层、阵营归类、行匹配、射程与施法执行等 11 个函数的地址与 ABI。"
+    },
+    {
+      "path": "6.4/data/mechanisms/tongchou-type2-chain.json",
+      "sha256": "9FA4F3B13E75FBA47A005B47CAE8F55AF7D98FD662110938D728DA6A31556D08",
+      "disposition": "new-entities",
+      "targetIds": [
+        "mechanism.64.tongchou.type2-chain"
+      ],
+      "reason": "新增 type=2 执行链与三门语义，明确 A 门对象是目标而非攻击者。"
+    },
+    {
+      "path": "6.4/data/patches/tongchou-type2-fix.json",
+      "sha256": "5D27268752E582E0020BF1024FA099D26CCE59D1F9A2A290B467B9A01723F084",
+      "disposition": "new-entities",
+      "targetIds": [
+        "patch.64.tongchou.real-range-and-count"
+      ],
+      "reason": "新增 5 站点 + 5 洞的候选配方，附探针桩位；因缺实机读数保持 candidate。"
+    },
+    {
+      "path": "6.4/data/case-studies/tongchou-type2-case.json",
+      "sha256": "9306E6A3D1CFE8F327B16FA375A1B0718B04B4FF123E3B9437D6C8B2298369BC",
+      "disposition": "new-entities",
+      "targetIds": [
+        "case.64.tongchou.counterattack-only"
+      ],
+      "reason": "新增排障案例，记录两次误判与可迁移的定位方法。"
+    },
+    {
+      "path": "sources/evidence/tongchou-64-type2-chain.md",
+      "sha256": "1BAE9D32A2314E9C73B3FC848F0B78DA5DA974F9E6FB05030ADA4C8A9D846B85",
+      "disposition": "new-entities",
+      "targetIds": [
+        "profile.ccz64.xisui.tongchou-baseline",
+        "mechanism.64.tongchou.type2-chain",
+        "patch.64.tongchou.real-range-and-count",
+        "case.64.tongchou.counterattack-only"
+      ],
+      "reason": "新增站点字节、洞内反汇编、ABI 与运行时观测归档，供逐字节复核。"
+    }
+  ]
+}
