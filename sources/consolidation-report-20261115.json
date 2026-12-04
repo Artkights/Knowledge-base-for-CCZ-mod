@@ -4,17 +4,17 @@
   "reviewDate": "2026-11-15",
   "baselineCommit": "b75eb158c944a4ebdf32b47814e5505df952cee4",
   "counts": {
-    "entities": 1498,
-    "structuredFiles": 258,
+    "entities": 1527,
+    "structuredFiles": 273,
     "duplicateIds": 0,
     "sameProfileAddressGroups": 1,
     "duplicateTitleGroups": 0,
-    "sharedAliasGroups": 107,
+    "sharedAliasGroups": 108,
     "templateSummaryGroups": 93,
     "duplicateEvidenceGroups": 0,
     "orphanEvidence": 180,
-    "duplicateSourcePaths": 22,
-    "placeholderTerms": 58
+    "duplicateSourcePaths": 23,
+    "placeholderTerms": 59
   },
   "plan": {
     "path": "sources/consolidation-plan-20261115.json",
@@ -96,6 +96,15 @@
       "ids": [
         "mechanism.64.dm-constant-guided-attack-count",
         "mechanism.64.dm-formula-guided-attack"
+      ]
+    },
+    {
+      "version": "6.4",
+      "alias": "被反击才触发",
+      "kind": "generic-alias",
+      "ids": [
+        "case.64.tongchou.counterattack-only",
+        "mechanism.64.tongchou.type2-chain"
       ]
     },
     {
@@ -2064,6 +2073,13 @@
       ]
     },
     {
+      "path": "基底/洗隋/Ekd5_1.exe",
+      "ids": [
+        "src.ccz64.tongchou.baseline-exe",
+        "src.ccz64.tongchou.patched-exe"
+      ]
+    },
+    {
       "path": "形象管理器/src/ImageManager.App/AiAtlasImportDialog.cs",
       "ids": [
         "src.data-manager.image-atlas-import-dialog",
@@ -2107,6 +2123,11 @@
     }
   ],
   "placeholderTerms": [
+    {
+      "id": "fn.64.effect.row-match",
+      "token": "占位",
+      "context": "次数上限。\", \"名单里的 0x0400 是空槽占位。\"]}"
+    },
     {
       "id": "global.64.strategy-name-table.9112",
       "token": "占位",
