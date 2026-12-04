@@ -2,9 +2,9 @@
   "schemaVersion": 3,
   "structuredAuthority": "version-data-json",
   "generatedBy": "tools/build_index.py",
-  "entityCount": 1513,
+  "entityCount": 1527,
   "statusCounts": {
-    "candidate": 1076,
+    "candidate": 1090,
     "canonical": 422,
     "legacy-reference": 15
   },
@@ -58,12 +58,20 @@
       "sha256": "9FA4F3B13E75FBA47A005B47CAE8F55AF7D98FD662110938D728DA6A31556D08"
     },
     {
+      "path": "6.4/data/patches/merit-bonus-immediate-cf9d.json",
+      "sha256": "41073D58E6D23D9417E33ABA8161F276069481F8671BFC343E6A933E29DFF7B5"
+    },
+    {
+      "path": "6.4/data/patches/speed-patch-sites-cf9d.json",
+      "sha256": "ABD17DF93B669192FC92D01C236B89A9D93E78ABBFDCE04951C31B58FD35B0C1"
+    },
+    {
       "path": "6.4/data/patches/tongchou-type2-fix.json",
       "sha256": "5D27268752E582E0020BF1024FA099D26CCE59D1F9A2A290B467B9A01723F084"
     },
     {
       "path": "6.4/data/profiles/engine-profiles.json",
-      "sha256": "5D037B0F402A4D0AC4523C9E0889E84F6AEB256D8CE948130221364917CC7E1D"
+      "sha256": "2F342A150961A979914260504358F2094E885FD0595DD3B4EC3EAB41E71AABDB"
     },
     {
       "path": "6.4/data/profiles/tongchou-baseline.json",
@@ -674,6 +682,10 @@
       "sha256": "044C0233E93312BD0F9449069C438EF7DA0C6642CFC539EA2413B94B3792EED8"
     },
     {
+      "path": "6.5/data/mechanisms/merit-default-read-5bdc.json",
+      "sha256": "0C2BD1B1D35D4825B270F50C917994CA9F41EE51A305E5F6B8E5F5E126D29D96"
+    },
+    {
       "path": "6.5/data/mechanisms/param-display-name-resolution.json",
       "sha256": "B72FC4E1372B2F0E0B865F4831128B8826CBBBE0147278AE8DE6EF5E71EC4BB0"
     },
@@ -706,6 +718,10 @@
       "sha256": "8ABF93A6783080C91806E6D746D1D9A47B2A7C5571AF0E3621DAD3C84B097160"
     },
     {
+      "path": "6.5/data/mechanisms/speed-patch-engine-5bdc.json",
+      "sha256": "0CF13015A513933556A902989FFD436FC23B7FF134939FFB411151C8E7253784"
+    },
+    {
       "path": "6.5/data/mechanisms/strategy-and-range-chains.json",
       "sha256": "47E983B2831D1D316197489DA52B6F5F94AC113E10E3A88952E2A26475AFA7A5"
     },
@@ -730,8 +746,16 @@
       "sha256": "1229DF0DA87BFD90255B7493BA1DDBBFDEADC00921929FB6878B9023E7915EAB"
     },
     {
+      "path": "6.5/data/patches/speed-patch-sites-5bdc.json",
+      "sha256": "4C4426CFF892E6752F30E33B724324490EE2D39F41CDD97A9CDE2AEBDAD958E8"
+    },
+    {
+      "path": "6.5/data/profiles/engine-profiles-ac37-20261204.json",
+      "sha256": "0C5C66BB43C9A426793703175C9679727408D94E708CFD718DD40A123D7D5DA2"
+    },
+    {
       "path": "6.5/data/profiles/engine-profiles.json",
-      "sha256": "2D8CA8849684882AF6F9E6FD3E00853380B19CC362700C3A96C1479863AB2FC6"
+      "sha256": "6C2B4380A183F2BFD9F172AE31CE3407B3B57E97248046E17E359399206DA6B6"
     },
     {
       "path": "6.5/data/profiles/image-format-samples.json",
@@ -834,6 +858,10 @@
       "sha256": "AE10442B1F6DA491C4BFC2FB7E94F1CDE9802ECB7700A0C6829AA59C01736204"
     },
     {
+      "path": "6.5/data/workflows/external-engine-methodology-20261204.json",
+      "sha256": "3397AC20E1FF1CBE17C11FBE07D1230DA791680E8A6915D69F06E133A10962AC"
+    },
+    {
       "path": "6.5/data/workflows/local-review-20261028.json",
       "sha256": "F21B06AF6FF34D280F9229076A0218AAA7DF49C2F5270AE8DD1A4BF214A44E0B"
     },
@@ -844,6 +872,10 @@
     {
       "path": "6.5/data/workflows/reverse-engineering-methods.json",
       "sha256": "5D1681CE4627CDE682A5C629D8AD7B0EF29B6C2252EFFEF7CA382748D2C75765"
+    },
+    {
+      "path": "6.5/data/workflows/skill-standard-patch-ac37-20261204.json",
+      "sha256": "312E960EE50D3FCC2F5E36ACD91A8A4E1D6E89AE2FF5A73CCDBA332B06C8B8AC"
     },
     {
       "path": "6.6/data/file-formats/shanzai-20261027-file-formats.json",
@@ -938,12 +970,20 @@
       "sha256": "C615490525D2B09CB93D202FDDA3598460526B7342B9039FA7DDDA9C5343D990"
     },
     {
+      "path": "6.6/data/mechanisms/merit-default-read-4b76.json",
+      "sha256": "08723750C7958B4B05FB056AE98BFFC047CE43599925EE50AD6D40F00D0CB326"
+    },
+    {
       "path": "6.6/data/mechanisms/reclassified-66.json",
       "sha256": "6EA86B48CCBD7BB2339374EFB31E82037C23746556E8E9CFAF6FCEF57B5E3074"
     },
     {
       "path": "6.6/data/mechanisms/shanzai-20261027-mechanisms.json",
       "sha256": "12B34EFAE5C110EFBF6875447ED40B46AB5F882CEDB284300E2421F1D5645AB5"
+    },
+    {
+      "path": "6.6/data/mechanisms/speed-patch-drift-4b76.json",
+      "sha256": "82377A81C95D4E6D22F3863AC52798FA77D04BCC0F15EDFF304B6E45E55DD82C"
     },
     {
       "path": "6.6/data/mechanisms/strategy-attribute-tables.json",
@@ -983,7 +1023,7 @@
     },
     {
       "path": "6.6/data/profiles/engine-profiles.json",
-      "sha256": "DB461772D2D5D40B6CE081DBB6E1EC5555562FB8A2202DA42E00528B18E8B28D"
+      "sha256": "B84A1FE5B013FCFFDFB7721A763666489001C4FBEB46E2FC2764349A20C8D0CA"
     },
     {
       "path": "6.6/data/profiles/legacy-patch-profiles.json",
@@ -34241,6 +34281,41 @@
       ]
     },
     {
+      "id": "mechanism.65.merit-default-read.5bdc",
+      "entityType": "mechanism",
+      "title": "6.5 功勋加成默认值读取点位于 push 立即数",
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.jiaqiangban.5bdc",
+      "status": "candidate",
+      "evidence": "static-verified+offline-regression",
+      "address": null,
+      "searchTerms": [
+        "mechanism.65.merit-default-read.5bdc",
+        "6.5 功勋加成默认值读取点位于 push 立即数",
+        "0x44D52F",
+        "merit-default-read",
+        "功勋默认值",
+        "6.5",
+        "profile.ccz65.jiaqiangban.5bdc",
+        "6.5 的功勋加成默认值必须从 0x44D52F 读取；0x44D52E 是 push 操作码 6A。旧代码从 0x44D52E 读到的 0x6A=106 会被夹到 100，导致默认值显示错误。1.7.3 起与 6.4/6.6 统一为 0x44D52F。",
+        "0x0044D52E",
+        "0x0044D52F",
+        "0x32",
+        "0x6A",
+        "只对 CF9D/5BDC/4B76 三个已核对画像成立；换样本必须逐字节复核。",
+        "属于离线静态与回归证据，未做游戏内实机验收。",
+        "patch.64.merit-bonus-immediate.cf9d",
+        "mechanism.65.option-switch-block.5bdc"
+      ],
+      "structuredDataPath": "6.5/data/mechanisms/merit-default-read-5bdc.json",
+      "referencePath": "6.5/reference/mechanisms.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
       "id": "mechanism.65.merit-table.3ef7",
       "entityType": "mechanism",
       "title": "功勋分配表 0x508000（102×5 word）与点数池 0x505F40/0x505F3C",
@@ -34553,6 +34628,40 @@
         "src.research.engine-new-anchors-batch-20261112",
         "src.research.consumable-domain-20261116",
         "src.research.engine-map-rect-cache-20261112"
+      ]
+    },
+    {
+      "id": "mechanism.65.option-switch-block.5bdc",
+      "entityType": "mechanism",
+      "title": "6.5 选项数组 0x501A65 与标签表 0x4BEEC0",
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.jiaqiangban.5bdc",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "mechanism.65.option-switch-block.5bdc",
+        "6.5 选项数组 0x501A65 与标签表 0x4BEEC0",
+        "65-option-block",
+        "0x501A65",
+        "0x4BEEC0",
+        "life-bar-toggle",
+        "6.5",
+        "profile.ccz65.jiaqiangban.5bdc",
+        "0x501A65 起是 32 字节选项数组（本样本 18 项），标签表同址 0x4BEEC0（步长 0x10，GBK）。启动时整块复制到工作副本 0x500FA4，写模板不改工作副本，改动需重开游戏或重进常规设置。+3/+4/+5 的默认值在 6.4 是 01、在 6.5/6.6 是 00；槽 0 的显示极性在三代之间相反。",
+        "0x501A70",
+        "0x500FA4",
+        "0x44D881",
+        "槽 0（生命条）在 6.5 的标签是“显示生命条”，与 6.4 的“不显示生命条”极性相反，未实机确认前不应写入。",
+        "0x500FA4 会被存档回灌，不得写入。",
+        "mechanism.65.wait-wrapper.5bdc"
+      ],
+      "structuredDataPath": "6.5/data/mechanisms/speed-patch-engine-5bdc.json",
+      "referencePath": "6.5/reference/mechanisms.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
       ]
     },
     {
@@ -37652,6 +37761,45 @@
         "src.research.engine-viewport-cache-edx-trace-20261112",
         "src.research.engine-map-rect-cache-20261112",
         "src.research.engine-settings-plus05-and-edx-20261112"
+      ]
+    },
+    {
+      "id": "mechanism.65.wait-wrapper.5bdc",
+      "entityType": "mechanism",
+      "title": "6.5 公共等待包装器与战场 S 原地改写",
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.jiaqiangban.5bdc",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "mechanism.65.wait-wrapper.5bdc",
+        "6.5 公共等待包装器与战场 S 原地改写",
+        "65-wait-wrapper",
+        "0x42C4E0",
+        "0x42C4E8",
+        "super-s-nop-65",
+        "6.5",
+        "profile.ccz65.jiaqiangban.5bdc",
+        "6.5 的公共等待包装器位于 0x42C4E0（55 8B EC B9 <ctx> E8 rel32 85 C0 75 07 E8 <pump> EB EB 5D C3），内部 CALL 在 0x42C4E8，目标 0x4750E0。八字节形状与 6.4 一致（仅 CALL 目标不同），短跳复用 0x42C4F0 的 07 后落在 0x42C4F8 的 5D C3，因此战场 S 可以直接用 6.4 的原地块，不必依赖调用者白名单。",
+        "0x42C4EF",
+        "0x42C4F0",
+        "0x42C4F8",
+        "0x4750E0",
+        "0x47EAC4",
+        "包装器序言 55 8B EC 后紧跟 B9 <4B1B18>（6.4/6.5 专有），6.6 的同一包装器没有该 mov ecx；0x42C4E8 处 E8 的相对目标为 0x4750E0，且 0x42C4F8 必须是 5D C3。",
+        "0x4B1B18",
+        "原地改写去掉重入节流；地图光标循环若经过同一包装器可能自旋，需运行时观察。",
+        "6.5 的调用者白名单只有 16 条且无 0xFF 兜底，改造前不能作为唯一判据。",
+        "patch.65.super-s-nop.5bdc",
+        "mechanism.65.option-switch-block.5bdc"
+      ],
+      "structuredDataPath": "6.5/data/mechanisms/speed-patch-engine-5bdc.json",
+      "referencePath": "6.5/reference/mechanisms.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
       ]
     },
     {
@@ -45371,6 +45519,40 @@
       ]
     },
     {
+      "id": "mechanism.66.merit-default-read.4b76",
+      "entityType": "mechanism",
+      "title": "6.6 功勋加成默认值读取点位于 push 立即数",
+      "versions": [
+        "6.6"
+      ],
+      "profile": "profile.ccz66.guoqing.4b76",
+      "status": "candidate",
+      "evidence": "static-verified+offline-regression",
+      "address": null,
+      "searchTerms": [
+        "mechanism.66.merit-default-read.4b76",
+        "6.6 功勋加成默认值读取点位于 push 立即数",
+        "0x44D52F",
+        "merit-default-read",
+        "功勋默认值",
+        "6.6",
+        "profile.ccz66.guoqing.4b76",
+        "6.6 的功勋加成默认值必须从 0x44D52F 读取；0x44D52E 是 push 操作码 6A。1.7.3 起与 6.4/6.5 统一，避免把操作码 0x6A=106 误读并夹到 100。",
+        "0x0044D52E",
+        "0x0044D52F",
+        "0x32",
+        "0x6A",
+        "只对 CF9D/5BDC/4B76 三个已核对画像成立；换样本必须逐字节复核。",
+        "属于离线静态与回归证据，未做游戏内实机验收。",
+        "patch.64.merit-bonus-immediate.cf9d"
+      ],
+      "structuredDataPath": "6.6/data/mechanisms/merit-default-read-4b76.json",
+      "referencePath": "6.6/reference/mechanisms.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
       "id": "mechanism.66.qi.judgement",
       "entityType": "mechanism",
       "title": "6.6 集气模式（4018）判定链：双门、两套公式与必中",
@@ -45756,6 +45938,43 @@
       "referencePath": "6.6/reference/mechanisms.md",
       "sourceRefs": [
         "src.local-review.9004164d5b1afbe2"
+      ]
+    },
+    {
+      "id": "mechanism.66.speed-patch-drift.4b76",
+      "entityType": "mechanism",
+      "title": "6.6 加速相关字节相对 6.4/6.5 的漂移",
+      "versions": [
+        "6.6"
+      ],
+      "profile": "profile.ccz66.guoqing.4b76",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "mechanism.66.speed-patch-drift.4b76",
+        "6.6 加速相关字节相对 6.4/6.5 的漂移",
+        "66-buff-call-drift",
+        "66-float-damage-412ca1",
+        "0x43C9A2",
+        "0x412CA1",
+        "6.6",
+        "profile.ccz66.guoqing.4b76",
+        "6.6 的 buff 三回合块与 6.4/6.5 同址 0x43C9A2，但 +12 的 CALL 位移从 E8 E3 AE FF FF 漂移为 E8 B8 AE FF FF；固定 native 表回写会把调用打飞。取消浮动伤害的立即数点从 0x412CC7 移到 0x412CA1（6A 07），0x412CC7 在 6.6 是 8B 45 10。功勋加成三代共用 0x44D52F 的立即数，0x44D52E 是 push 操作码。",
+        "0x412CA0",
+        "0x412CC7",
+        "0x44D52E",
+        "0x44D52F",
+        "0x43EC50",
+        "0x43C9A2+12",
+        "6.6 的血条比例变量已被删除（0x43EC50 段落重写），无法移植 6.4 的比例写入。",
+        "0x44D52F 的实机效果尚未确认。",
+        "关闭任何开关必须回写初始化快照，不得套用 6.4 的 native 字节表。"
+      ],
+      "structuredDataPath": "6.6/data/mechanisms/speed-patch-drift-4b76.json",
+      "referencePath": "6.6/reference/mechanisms.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
       ]
     },
     {
@@ -46872,6 +47091,80 @@
       ]
     },
     {
+      "id": "patch.64.merit-bonus-immediate.cf9d",
+      "entityType": "patch-recipe",
+      "title": "6.4 功勋加成必须写 push 立即数而不是操作码",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.cf9d",
+      "status": "candidate",
+      "evidence": "static-verified+offline-regression",
+      "address": {
+        "kind": "va",
+        "value": "0x0044D52F",
+        "profile": "profile.ccz64.xisui.cf9d",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "patch.64.merit-bonus-immediate.cf9d",
+        "6.4 功勋加成必须写 push 立即数而不是操作码",
+        "0x44D52E",
+        "0x44D52F",
+        "merit-bonus-immediate",
+        "功勋分配闪退",
+        "0x0044D52F",
+        "6.4",
+        "profile.ccz64.xisui.cf9d",
+        "immediate-operand-only",
+        "va",
+        "static-verified",
+        "0x44D52E 是 push 0x32 的操作码 6A，必须保持；0x44D52F 是立即数 32（十进制 50）。写入功勋加成只改立即数，不能改 6A。",
+        "6A",
+        "候选补丁；默认 50 与原字节相同，不动设置时不产生写入。旧写法改 0x44D52E 会把 6A 32 重译码并导致功勋分配 +/- 崩溃；不得自动写入。"
+      ],
+      "structuredDataPath": "6.4/data/patches/merit-bonus-immediate-cf9d.json",
+      "referencePath": "6.4/reference/patches.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
+      "id": "patch.64.super-s-nop.cf9d",
+      "entityType": "patch-recipe",
+      "title": "6.4 战场 S 动作原地改写（七个 NOP + EB）",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.cf9d",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0042C4E8",
+        "profile": "profile.ccz64.xisui.cf9d",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "patch.64.super-s-nop.cf9d",
+        "6.4 战场 S 动作原地改写（七个 NOP + EB）",
+        "0x0042C4E8",
+        "6.4",
+        "profile.ccz64.xisui.cf9d",
+        "instruction-rewrite",
+        "va",
+        "static-verified",
+        "instruction-prefix-terminal-transfer",
+        "八字节块抹掉 CALL 与 test/jcc，末字节 EB 复用 0x42C4F0 的 07 位移跳到 0x42C4F8 的 pop ebp; ret；第 8 字节是 jcc 前缀的替换，不能单独执行。",
+        "候选补丁，不得自动写入；0x42C4F8 必须为 5D C3。"
+      ],
+      "structuredDataPath": "6.4/data/patches/speed-patch-sites-cf9d.json",
+      "referencePath": "6.4/reference/patches.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
       "id": "patch.64.tongchou.real-range-and-count",
       "entityType": "patch-recipe",
       "title": "同仇 type=2：真实射程、专用次数与目标来源改造",
@@ -47830,6 +48123,44 @@
       "referencePath": "6.5/reference/patches.md",
       "sourceRefs": [
         "src.ccz.range-profile"
+      ]
+    },
+    {
+      "id": "patch.65.super-s-nop.5bdc",
+      "entityType": "patch-recipe",
+      "title": "6.5 战场 S 动作原地改写（七个 NOP + EB 07）",
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.jiaqiangban.5bdc",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": {
+        "kind": "va",
+        "value": "0x0042C4E8",
+        "profile": "profile.ccz65.jiaqiangban.5bdc",
+        "evidence": "static-verified"
+      },
+      "searchTerms": [
+        "patch.65.super-s-nop.5bdc",
+        "6.5 战场 S 动作原地改写（七个 NOP + EB 07）",
+        "0x0042C4E8",
+        "0x0042C4EF",
+        "6.5",
+        "profile.ccz65.jiaqiangban.5bdc",
+        "instruction-rewrite",
+        "va",
+        "static-verified",
+        "instruction-prefix-terminal-transfer",
+        "抹掉对原生 stage 的 CALL 与 test eax,eax；下一条 0x42C4EF 的 EB 07 跳到 0x42C4F8 的 pop ebp; ret。",
+        "把条件跳转改为无条件跳转，位移沿用原 0x07。",
+        "候选补丁，不得自动写入；必须先校验 0x42C4F0==0x07 且 0x42C4F8==5D C3。",
+        "mechanism.65.wait-wrapper.5bdc"
+      ],
+      "structuredDataPath": "6.5/data/patches/speed-patch-sites-5bdc.json",
+      "referencePath": "6.5/reference/patches.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
       ]
     },
     {
@@ -50140,6 +50471,34 @@
       ]
     },
     {
+      "id": "profile.ccz64.xisui.cf9d",
+      "entityType": "engine-profile",
+      "title": "曹操传 6.4 洗隋样本（CF9DDABF）",
+      "versions": [
+        "6.4"
+      ],
+      "profile": null,
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "profile.ccz64.xisui.cf9d",
+        "曹操传 6.4 洗隋样本（CF9DDABF）",
+        "64-xisui-cf9d",
+        "ccz64-cf9d",
+        "6.4",
+        "0x00400000",
+        "x86-pe32",
+        "Ekd5.exe",
+        "本文 VA 仅对该 SHA 样本成立；与 profile.ccz64.xisui.9112 是不同样本，地址不得互换。"
+      ],
+      "structuredDataPath": "6.4/data/profiles/engine-profiles.json",
+      "referencePath": "6.4/reference/profiles.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
       "id": "profile.ccz64.xisui.tongchou-baseline",
       "entityType": "engine-profile",
       "title": "洗隋6.4 同仇 type=2 修复基线画像（Ekd5_1.exe）",
@@ -50171,6 +50530,63 @@
         "src.ccz64.tongchou.baseline-exe",
         "src.ccz64.tongchou.evidence-20261127",
         "src.ccz64.tongchou.data-e5"
+      ]
+    },
+    {
+      "id": "profile.ccz65.jiaqiangban.5bdc",
+      "entityType": "engine-profile",
+      "title": "曹操传 6.5 加强版未加密样本（5BDC78F8）",
+      "versions": [
+        "6.5"
+      ],
+      "profile": null,
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "profile.ccz65.jiaqiangban.5bdc",
+        "曹操传 6.5 加强版未加密样本（5BDC78F8）",
+        "65-jiaqiangban-5bdc",
+        "ccz65-5bdc",
+        "6.5",
+        "0x00400000",
+        "x86-pe32",
+        "Ekd5.exe",
+        "本文 VA 仅对该 SHA 样本成立；与 profile.ccz65.unencrypted.f9a 是不同样本，地址不得互换。"
+      ],
+      "structuredDataPath": "6.5/data/profiles/engine-profiles.json",
+      "referencePath": "6.5/reference/profiles.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
+      "id": "profile.ccz65.standard-6.5.ac37",
+      "entityType": "engine-profile",
+      "title": "特技标准写法所依据的 6.5 普通版样本（AC37AB3B）",
+      "versions": [
+        "6.5"
+      ],
+      "profile": null,
+      "status": "candidate",
+      "evidence": "source-reviewed",
+      "address": null,
+      "searchTerms": [
+        "profile.ccz65.standard-6.5.ac37",
+        "特技标准写法所依据的 6.5 普通版样本（AC37AB3B）",
+        "ac37-6.5-standard",
+        "skill-standard-65",
+        "AC37AB3B",
+        "6.5",
+        "0x00400000",
+        "x86-pe32",
+        "Ekd5.exe",
+        "本画像只用于组织外部规范中的地址线索；与 5BDC78F8、F9A35758 等 6.5 样本不是同一份 exe，禁止把本画像地址写回三基底补丁器。"
+      ],
+      "structuredDataPath": "6.5/data/profiles/engine-profiles-ac37-20261204.json",
+      "referencePath": "6.5/reference/profiles.md",
+      "sourceRefs": [
+        "src.local-kb-workspace-2026-12-04.13F27280"
       ]
     },
     {
@@ -50415,6 +50831,34 @@
       "referencePath": "6.6/reference/profiles.md",
       "sourceRefs": [
         "src.local-review.d7dfb5239851df8d"
+      ]
+    },
+    {
+      "id": "profile.ccz66.guoqing.4b76",
+      "entityType": "engine-profile",
+      "title": "曹操传 6.6 复刻版山贼国庆样本（4B764AA6）",
+      "versions": [
+        "6.6"
+      ],
+      "profile": null,
+      "status": "candidate",
+      "evidence": "static-verified",
+      "address": null,
+      "searchTerms": [
+        "profile.ccz66.guoqing.4b76",
+        "曹操传 6.6 复刻版山贼国庆样本（4B764AA6）",
+        "66-guoqing-4b76",
+        "ccz66-4b76",
+        "6.6",
+        "0x00400000",
+        "x86-pe32",
+        "Ekd5.exe",
+        "本文 VA 仅对该 SHA 样本成立；与 profile.ccz66.xiaoan.fixture.25d、profile.ccz66.shanzai.guoqing.f36 是不同样本。"
+      ],
+      "structuredDataPath": "6.6/data/profiles/engine-profiles.json",
+      "referencePath": "6.6/reference/profiles.md",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
       ]
     },
     {
@@ -101242,6 +101686,59 @@
       ]
     },
     {
+      "id": "workflow.65.engine-kb-methodology-20261204",
+      "entityType": "workflow",
+      "title": "外部引擎知识库的逐样本定位方法论",
+      "versions": [
+        "6.5"
+      ],
+      "profile": null,
+      "status": "candidate",
+      "evidence": "source-reviewed",
+      "address": null,
+      "searchTerms": [
+        "workflow.65.engine-kb-methodology-20261204",
+        "外部引擎知识库的逐样本定位方法论",
+        "6.5",
+        "在样本画像不明或地址漂移时，用可复核的定位与安全注入流程替代固定地址照抄。",
+        "症状描述或目标效果",
+        "待分析样本 exe 的 SHA256 与字节数",
+        "反汇编器与字节比较工具",
+        "外部知识库中的方法论文档（仅作线索）",
+        "用症状反查表把现象映射到可能的机制链，而不是直接锁定某个 VA。",
+        "候选机制列表",
+        "核对样本画像 SHA 与字节数，确认外部资料地址是否来自同一 exe。",
+        "画像一致性结论",
+        "用签名、调用链、字符串或指令形状在目标样本中重新定位站点。",
+        "候选站点地址与原始字节",
+        "按 E8/E9 相对偏移规则计算跳转，长度不足时补 NOP。",
+        "重定位后的_rel32_与覆盖长度",
+        "检查代码洞、绝对禁区、栈平衡、__thiscall 与自修改风险。",
+        "安全注入检查表",
+        "小步写入并逐字节复读，运行静态/离线回归与功能反向验证。",
+        "差异字节清单与回归结果",
+        "画像 SHA 不一致时不得沿用外部 VA",
+        "未取得原始字节与指令边界时不得标为可自动写入",
+        "任一安全注入检查失败即停止",
+        "绑定画像的站点表",
+        "原始字节与替换字节记录",
+        "可重复执行的验证清单",
+        "回滚说明",
+        "保存改动前字节快照",
+        "按站点逐项恢复原始字节",
+        "复读恢复结果并确认差异为零",
+        "本实体只收录方法论；其中示例 VA 来自来源不明的魔改版本，不得自动写回三基底。"
+      ],
+      "structuredDataPath": "6.5/data/workflows/external-engine-methodology-20261204.json",
+      "referencePath": "6.5/reference/workflows.md",
+      "sourceRefs": [
+        "src.local-kb-workspace-2026-12-04.D024F88B",
+        "src.local-kb-workspace-2026-12-04.0EF657A9",
+        "src.local-kb-workspace-2026-12-04.0D67211A",
+        "src.local-kb-workspace-2026-12-04.23CCE6F1"
+      ]
+    },
+    {
       "id": "workflow.65.map-terrain-publish",
       "entityType": "workflow",
       "title": "地图底图与 Hexzmap 同步发布",
@@ -101416,6 +101913,60 @@
       "referencePath": "6.5/reference/workflows.md",
       "sourceRefs": [
         "src.history.9b8abf5.b10db802d294dd63"
+      ]
+    },
+    {
+      "id": "workflow.65.skill-standard-patch.ac37",
+      "entityType": "workflow",
+      "title": "特技标准写法的候选实现与验收流程",
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.standard-6.5.ac37",
+      "status": "candidate",
+      "evidence": "source-reviewed",
+      "address": null,
+      "searchTerms": [
+        "workflow.65.skill-standard-patch.ac37",
+        "特技标准写法的候选实现与验收流程",
+        "6.5",
+        "profile.ccz65.standard-6.5.ac37",
+        "在绑定 AC37 画像的前提下，按统一 ABI、号位、代码洞与验收门禁实现特技补丁。",
+        "特技名与特技号",
+        "特效值 N 与边界",
+        "判定入口与压栈顺序",
+        "钩子原始字节与代码洞范围",
+        "配置字节与回滚方案",
+        "确认样本 SHA 为 AC37AB3B990E418B4A2A47473CDC53DB1753A8089DBB8FC0229DE4CF01D020CD。",
+        "画像核对记录",
+        "选择个人/宝物通道并检查空号：个人号未分配写 FF，宝物号 00 表示不启用宝物通道。",
+        "号位分配表",
+        "按四参 ABI 构造判定调用；数值计算用读值标志 0，存在性判断用哨兵 0x64 的读值标志 1。",
+        "判定调用片段",
+        "选择模板并实现钩子，按 rel32 = 目标 - (钩子 + 5) 计算跳转，覆盖长度必须等于原指令长度。",
+        "站点字节表",
+        "检查代码洞可用区与绝对禁区，避免覆盖用户手工区或与其他特技冲突。",
+        "代码洞冲突检查表",
+        "按 GBK/ASCII 保存补丁文本，install.ini 使用 UTF-16LE+BOM，并写齐七项注释。",
+        "补丁交付文本",
+        "验证启动、触发、N=0、非拥有者、预览/AI 一致性与非目标功能回归。",
+        "验收记录",
+        "样本不符时全部地址重新定位",
+        "读值标志 1 只做存在性判断，不得参与数值计算",
+        "未分配个人号写 00 视为错误",
+        "任一验收项失败不得交付",
+        "符合模板的补丁文本",
+        "站点与代码洞字节清单",
+        "验收与回滚记录",
+        "保存安装前 exe 与配置文件副本",
+        "按站点恢复原始字节",
+        "复核补丁文本与 exe 字节一致",
+        "候选流程；绑定 AC37 画像，禁止自动写回 5BDC、F9A 或 CF9D/4B76 等三基底画像。"
+      ],
+      "structuredDataPath": "6.5/data/workflows/skill-standard-patch-ac37-20261204.json",
+      "referencePath": "6.5/reference/workflows.md",
+      "sourceRefs": [
+        "src.local-kb-workspace-2026-12-04.13F27280"
       ]
     },
     {

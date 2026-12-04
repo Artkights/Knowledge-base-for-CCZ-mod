@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-04",
+  "baselineCommit": "5fb3c37905030d9d23b9e937946c2418ed977803",
+  "scope": "2026-12-04 加速补丁引擎事实、外部引擎知识库方法论、特技标准写法候选画像与流程、6.4 功勋写入点与跨代默认值读取",
+  "method": "三基底哈希核对 + 离线 100 组回归 + 来源快照净化 + 地址画像边界审查",
+  "documentCount": 7,
+  "entries": [
+    {
+      "path": "sources/speed-patch-20261204/engine-facts-20261204.md",
+      "sha256": "9ADB01B92D7BE3B4E042AA7004B8B065D8ED65AF40E4FA5633C2B6D383C2F054",
+      "disposition": "new-entities",
+      "targetIds": [
+        "profile.ccz64.xisui.cf9d",
+        "profile.ccz65.jiaqiangban.5bdc",
+        "profile.ccz66.guoqing.4b76",
+        "patch.64.super-s-nop.cf9d",
+        "mechanism.65.wait-wrapper.5bdc",
+        "mechanism.65.option-switch-block.5bdc",
+        "patch.65.super-s-nop.5bdc",
+        "mechanism.66.speed-patch-drift.4b76",
+        "patch.64.merit-bonus-immediate.cf9d",
+        "mechanism.65.merit-default-read.5bdc",
+        "mechanism.66.merit-default-read.4b76"
+      ],
+      "reason": "12-04 加速补丁事实与 1.7.3 功勋修复知识均来自三基底逐字节核对和 100 组离线回归；因未做实机验收统一保持 candidate。"
+    },
+    {
+      "path": "工具整合包/引擎知识库-20261204/05-教程指南/定位与改造方法论.md",
+      "sha256": "5ABEF426BCD1ED5389195818AC449C30F0706FB1DFA6B364586649BDE603C58A",
+      "disposition": "new-entities",
+      "targetIds": [
+        "workflow.65.engine-kb-methodology-20261204"
+      ],
+      "reason": "收录与画像无关的定位方法论；来源地址仅作线索，不写回三基底。"
+    },
+    {
+      "path": "工具整合包/引擎知识库-20261204/05-教程指南/injection-format.md",
+      "sha256": "BD36469CF52E9EEF71A1E116BE98A5DF4F6A05736A90D42CFD0183C829606291",
+      "disposition": "new-entities",
+      "targetIds": [
+        "workflow.65.engine-kb-methodology-20261204"
+      ],
+      "reason": "补充补丁文件格式与 offset 计算门禁，作为方法论工作流的证据。"
+    },
+    {
+      "path": "工具整合包/引擎知识库-20261204/06-陷阱清单/pitfalls-and-checklist.md",
+      "sha256": "AA2885D6A866E6BC1F737DDD7C63FAC4466B4E1B9717E3A23B9A91A7051040D1",
+      "disposition": "new-entities",
+      "targetIds": [
+        "workflow.65.engine-kb-methodology-20261204"
+      ],
+      "reason": "补充安全注入检查项与常见陷阱，作为方法论工作流的门禁。"
+    },
+    {
+      "path": "工具整合包/引擎知识库-20261204/05-教程指南/症状定位反查表.md",
+      "sha256": "7C3AE52B663DF29B112A802DF12DD2493C94259487F87C15323E5EB85F0AB0B4",
+      "disposition": "new-entities",
+      "targetIds": [
+        "workflow.65.engine-kb-methodology-20261204"
+      ],
+      "reason": "补充从症状到机制链的反查入口，不作为固定地址证据。"
+    },
+    {
+      "path": "工具整合包/特技标准写法-20261204/特技标准写法.md",
+      "sha256": "58D23DAA4651C4E559109F4228C2554BF9D85BEECB91CFEE4BC60BD08CB0B41D",
+      "disposition": "new-entities",
+      "targetIds": [
+        "profile.ccz65.standard-6.5.ac37",
+        "workflow.65.skill-standard-patch.ac37"
+      ],
+      "reason": "新增 AC37 候选画像与特技标准候选流程；该样本与三基底不同，所有 VA 仅作线索。"
+    },
+    {
+      "path": "工具整合包/引擎知识库-20261204/07-系统模块/剧本指令表.md",
+      "sha256": "D57CC5E1D97F73A101326E9D0DB4DB8E2D6A039A03F8353CEF192AA27EED6C6E",
+      "disposition": "research",
+      "targetIds": [],
+      "reason": "仅用于登记“参数下拉选项”与游戏设置开关数组的术语消歧研究线索。"
+    }
+  ]
+}

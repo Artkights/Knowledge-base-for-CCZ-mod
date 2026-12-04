@@ -2,7 +2,7 @@
 
 <!-- GENERATED: tools/build_reference.py; DO NOT EDIT -->
 
-结构化事实来源：`6.5/data/patches/hook-recipes.json`、`6.5/data/patches/legacy-effect-injections.json`
+结构化事实来源：`6.5/data/patches/hook-recipes.json`、`6.5/data/patches/legacy-effect-injections.json`、`6.5/data/patches/speed-patch-sites-5bdc.json`
 
 ## 攻击范围分派 Hook
 
@@ -303,3 +303,18 @@ ID: `patch.65.legacy-f0258ed93731`；类型: `legacy-injection`；画像: `profi
 | `0x0043D3B8` (va) | `-` | `FF` | legacy-od-block | 1 | - |
 | `0x0043D403` (va) | `-` | `00` | legacy-od-block | 1 | - |
 | `0x0043D405` (va) | `-` | `FF` | legacy-od-block | 1 | - |
+
+## 6.5 战场 S 动作原地改写（七个 NOP + EB 07）
+
+ID: `patch.65.super-s-nop.5bdc`；类型: `instruction-rewrite`；画像: `profile.ccz65.jiaqiangban.5bdc`；状态: `candidate`；证据: `static-verified`
+
+> 历史候选：用于查询、逆向和迁移设计。若站点缺少 `expectedBytes` 或完整指令边界，不得自动写入。
+
+| 地址 | 原字节 | 目标字节 | 写入方式 | 长度 | 完整指令边界 |
+|---|---|---|---|---:|---|
+| `0x0042C4E8` (va) | `E8 F3 8B 04 00 85 C0` | `90 90 90 90 90 90 90` | instruction-prefix-terminal-transfer | 7 | True |
+
+执行流：抹掉对原生 stage 的 CALL 与 test eax,eax；下一条 0x42C4EF 的 EB 07 跳到 0x42C4F8 的 pop ebp; ret。
+| `0x0042C4EF` (va) | `75 07` | `EB 07` | instruction-prefix-terminal-transfer | 2 | True |
+
+执行流：把条件跳转改为无条件跳转，位移沿用原 0x07。

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "entityType": "patch-recipe",
+  "profile": "profile.ccz64.xisui.cf9d",
+  "entries": [
+    {
+      "id": "patch.64.super-s-nop.cf9d",
+      "title": "6.4 战场 S 动作原地改写（七个 NOP + EB）",
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.cf9d",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "kind": "instruction-rewrite",
+      "sites": [
+        {
+          "address": {
+            "kind": "va",
+            "value": "0x0042C4E8",
+            "profile": "profile.ccz64.xisui.cf9d",
+            "evidence": "static-verified"
+          },
+          "expectedBytes": "E8 46 66 FF FF 85 C0 75",
+          "replacementBytes": "90 90 90 90 90 90 90 EB",
+          "overwriteLength": 8,
+          "writeMode": "instruction-prefix-terminal-transfer",
+          "instructionBoundary": false,
+          "executionEffect": "八字节块抹掉 CALL 与 test/jcc，末字节 EB 复用 0x42C4F0 的 07 位移跳到 0x42C4F8 的 pop ebp; ret；第 8 字节是 jcc 前缀的替换，不能单独执行。"
+        }
+      ],
+      "writePolicy": "候选补丁，不得自动写入；0x42C4F8 必须为 5D C3。",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    }
+  ]
+}

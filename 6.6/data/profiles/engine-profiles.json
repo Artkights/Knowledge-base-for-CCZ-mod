@@ -206,6 +206,30 @@
       "sourceRefs": [
         "src.ccz66.v716.ekd5.34b8"
       ]
+    },
+    {
+      "id": "profile.ccz66.guoqing.4b76",
+      "title": "曹操传 6.6 复刻版山贼国庆样本（4B764AA6）",
+      "aliases": [
+        "66-guoqing-4b76",
+        "ccz66-4b76"
+      ],
+      "versions": [
+        "6.6"
+      ],
+      "status": "candidate",
+      "evidence": "static-verified",
+      "imageBase": "0x00400000",
+      "machine": "x86-pe32",
+      "sample": {
+        "file": "Ekd5.exe",
+        "size": 1153024,
+        "sha256": "4B764AA60AF06459B47BDD22355E75D65D55A97869C685593AEA0632E97C3909"
+      },
+      "addressPolicy": "本文 VA 仅对该 SHA 样本成立；与 profile.ccz66.xiaoan.fixture.25d、profile.ccz66.shanzai.guoqing.f36 是不同样本。",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
     }
   ]
 }

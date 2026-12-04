@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entityType": "workflow",
+  "entries": [
+    {
+      "id": "workflow.65.engine-kb-methodology-20261204",
+      "title": "外部引擎知识库的逐样本定位方法论",
+      "versions": [
+        "6.5"
+      ],
+      "status": "candidate",
+      "evidence": "source-reviewed",
+      "profile": null,
+      "goal": "在样本画像不明或地址漂移时，用可复核的定位与安全注入流程替代固定地址照抄。",
+      "inputs": [
+        "症状描述或目标效果",
+        "待分析样本 exe 的 SHA256 与字节数",
+        "反汇编器与字节比较工具",
+        "外部知识库中的方法论文档（仅作线索）"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": "用症状反查表把现象映射到可能的机制链，而不是直接锁定某个 VA。",
+          "artifact": "候选机制列表"
+        },
+        {
+          "order": 2,
+          "action": "核对样本画像 SHA 与字节数，确认外部资料地址是否来自同一 exe。",
+          "artifact": "画像一致性结论"
+        },
+        {
+          "order": 3,
+          "action": "用签名、调用链、字符串或指令形状在目标样本中重新定位站点。",
+          "artifact": "候选站点地址与原始字节"
+        },
+        {
+          "order": 4,
+          "action": "按 E8/E9 相对偏移规则计算跳转，长度不足时补 NOP。",
+          "artifact": "重定位后的_rel32_与覆盖长度"
+        },
+        {
+          "order": 5,
+          "action": "检查代码洞、绝对禁区、栈平衡、__thiscall 与自修改风险。",
+          "artifact": "安全注入检查表"
+        },
+        {
+          "order": 6,
+          "action": "小步写入并逐字节复读，运行静态/离线回归与功能反向验证。",
+          "artifact": "差异字节清单与回归结果"
+        }
+      ],
+      "gates": [
+        "画像 SHA 不一致时不得沿用外部 VA",
+        "未取得原始字节与指令边界时不得标为可自动写入",
+        "任一安全注入检查失败即停止"
+      ],
+      "outputs": [
+        "绑定画像的站点表",
+        "原始字节与替换字节记录",
+        "可重复执行的验证清单",
+        "回滚说明"
+      ],
+      "rollback": [
+        "保存改动前字节快照",
+        "按站点逐项恢复原始字节",
+        "复读恢复结果并确认差异为零"
+      ],
+      "writePolicy": "本实体只收录方法论；其中示例 VA 来自来源不明的魔改版本，不得自动写回三基底。",
+      "sourceRefs": [
+        "src.local-kb-workspace-2026-12-04.D024F88B",
+        "src.local-kb-workspace-2026-12-04.0EF657A9",
+        "src.local-kb-workspace-2026-12-04.0D67211A",
+        "src.local-kb-workspace-2026-12-04.23CCE6F1"
+      ]
+    }
+  ]
+}

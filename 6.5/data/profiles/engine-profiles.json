@@ -74,6 +74,30 @@
       "sourceRefs": [
         "src.research.strategy-attribute-verification-20261111"
       ]
+    },
+    {
+      "id": "profile.ccz65.jiaqiangban.5bdc",
+      "title": "曹操传 6.5 加强版未加密样本（5BDC78F8）",
+      "aliases": [
+        "65-jiaqiangban-5bdc",
+        "ccz65-5bdc"
+      ],
+      "versions": [
+        "6.5"
+      ],
+      "status": "candidate",
+      "evidence": "static-verified",
+      "imageBase": "0x00400000",
+      "machine": "x86-pe32",
+      "sample": {
+        "file": "Ekd5.exe",
+        "size": 1213440,
+        "sha256": "5BDC78F864340D987F5E354807EBB172652D4AEFEE3D2A61F82C3A20376B5DC9"
+      },
+      "addressPolicy": "本文 VA 仅对该 SHA 样本成立；与 profile.ccz65.unencrypted.f9a 是不同样本，地址不得互换。",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
     }
   ]
 }

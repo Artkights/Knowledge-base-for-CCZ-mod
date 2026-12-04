@@ -2,7 +2,7 @@
 
 <!-- GENERATED: tools/build_reference.py; DO NOT EDIT -->
 
-结构化事实来源：`6.6/data/mechanisms/data-manager-formulas.json`、`6.6/data/mechanisms/engine-effect-assignment-and-composition.json`、`6.6/data/mechanisms/f36-shanzai-ollydbg-research.json`、`6.6/data/mechanisms/local-review-20261028.json`、`6.6/data/mechanisms/reclassified-66.json`、`6.6/data/mechanisms/shanzai-20261027-mechanisms.json`、`6.6/data/mechanisms/strategy-attribute-tables.json`、`6.6/data/mechanisms/strategy-effect-category-queries.json`、`6.6/data/mechanisms/strategy-effect-pipeline.json`、`6.6/data/mechanisms/xiaoan-speed-chain.json`
+结构化事实来源：`6.6/data/mechanisms/data-manager-formulas.json`、`6.6/data/mechanisms/engine-effect-assignment-and-composition.json`、`6.6/data/mechanisms/f36-shanzai-ollydbg-research.json`、`6.6/data/mechanisms/local-review-20261028.json`、`6.6/data/mechanisms/merit-default-read-4b76.json`、`6.6/data/mechanisms/reclassified-66.json`、`6.6/data/mechanisms/shanzai-20261027-mechanisms.json`、`6.6/data/mechanisms/speed-patch-drift-4b76.json`、`6.6/data/mechanisms/strategy-attribute-tables.json`、`6.6/data/mechanisms/strategy-effect-category-queries.json`、`6.6/data/mechanisms/strategy-effect-pipeline.json`、`6.6/data/mechanisms/xiaoan-speed-chain.json`
 
 ## 6.6 公式与常量读取、签名重定位及同值字段契约
 
@@ -7784,6 +7784,13 @@ ID: `mechanism.shared.effect-nine-concept-evidence-layers`；状态: `candidate`
 
 后缀仅写项目目录；原生槽位无消费者证据保持只读。代码改绑仍执行现有字段写入契约。
 
+## 6.6 功勋加成默认值读取点位于 push 立即数
+
+ID: `mechanism.66.merit-default-read.4b76`；状态: `candidate`；证据: `static-verified+offline-regression`
+
+6.6 的功勋加成默认值必须从 0x44D52F 读取；0x44D52E 是 push 操作码 6A。1.7.3 起与 6.4/6.5 统一，避免把操作码 0x6A=106 误读并夹到 100。
+
+
 ## 6.6 地图格标志数组 0x4934B0 与物品计数数组 0x493AF0
 
 ID: `mechanism.65.cell-flag-item-count.3ef7`；状态: `candidate`；证据: `static-verified`
@@ -7846,6 +7853,13 @@ ID: `mechanism.66.qi.judgement`；状态: `canonical`；证据: `sample-verified
 补充说明：
 
 字节证据于 2026-10-27 在本画像样本现读（双门、B2 0C、连击免写回、跳转表、25 下限、73 0C 跳过、必中点全部命中）。公式语义与模式取值来自本地页 `03-机制详解/集气模式-闪避暴击连击.md`，该页另记 2026-10-14 探针实机命中 822 次；本次未重跑实机。
+
+## 6.6 加速相关字节相对 6.4/6.5 的漂移
+
+ID: `mechanism.66.speed-patch-drift.4b76`；状态: `candidate`；证据: `static-verified`
+
+6.6 的 buff 三回合块与 6.4/6.5 同址 0x43C9A2，但 +12 的 CALL 位移从 E8 E3 AE FF FF 漂移为 E8 B8 AE FF FF；固定 native 表回写会把调用打飞。取消浮动伤害的立即数点从 0x412CC7 移到 0x412CA1（6A 07），0x412CC7 在 6.6 是 8B 45 10。功勋加成三代共用 0x44D52F 的立即数，0x44D52E 是 push 操作码。
+
 
 ## 策略属性子表：6.6 0xA2CE0 语义漂移与效果类扩容
 

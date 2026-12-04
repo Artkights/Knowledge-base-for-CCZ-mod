@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "receiptType": "local-kb-workspace-snapshot",
+  "date": "2026-12-04",
+  "sourceRoot": "工具整合包/引擎知识库-20261204",
+  "snapshotPrefix": "sources/engine-kb-20261204",
+  "documentCount": 49,
+  "publishedTextCount": 48,
+  "excludedBinaryCount": 0,
+  "excludedArtifactCount": 0,
+  "alreadyCoveredBySnapshot": 1,
+  "alreadyCoveredByEvidence": 0,
+  "dedupedBySha256": 0,
+  "sanitizedTextCount": 0,
+  "encodingConverted": [],
+  "excluded": [],
+  "entries": [
+    {
+      "id": "src.local-kb-workspace-2026-12-04.95E0321A",
+      "path": "01-核心引擎/code_caves_and_safe_patching.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "3E5793EA5A7D7FA6353FBD68993D0A70D60DA76AA774D0B76D0BF78B914EC396",
+      "sanitizedSha256": "6F3AE9D050A8A0984FB1A0B1AEBF61830DE2BC61FE0DC869BD3FD82A23096CBC",
+      "normalizedSha256": "6F3AE9D050A8A0984FB1A0B1AEBF61830DE2BC61FE0DC869BD3FD82A23096CBC",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.74B842BD",
+      "path": "01-核心引擎/core-engine.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "24277CAE4F842F2CC0FF8C117723DD5914650E840090BD41E684DF0671ADD5EB",
+      "sanitizedSha256": "24277CAE4F842F2CC0FF8C117723DD5914650E840090BD41E684DF0671ADD5EB",
+      "normalizedSha256": "24277CAE4F842F2CC0FF8C117723DD5914650E840090BD41E684DF0671ADD5EB",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.014D8481",
+      "path": "01-核心引擎/dispatcher-function.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "FF5A64B591CF90F9FD99BB5C0D1A2AB4C4CB21DA02005C85BD3D9D73E3AC11CC",
+      "sanitizedSha256": "62763AFF8A37F1EE0EA8D48507B012A3FACCF6DE95CC48B958A3E67ED75C01C7",
+      "normalizedSha256": "62763AFF8A37F1EE0EA8D48507B012A3FACCF6DE95CC48B958A3E67ED75C01C7",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.89099230",
+      "path": "01-核心引擎/engine_deep_dive.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "D36B1A77B7AFEC9878F4879A97576AFB3128FBC730C7F8165E5F8BD26D06B7C9",
+      "sanitizedSha256": "E71B82BC1FA8E17F9966BD13BB20E5C307F967BE57233325A0332E3EC06B2F25",
+      "normalizedSha256": "E71B82BC1FA8E17F9966BD13BB20E5C307F967BE57233325A0332E3EC06B2F25",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.6A7CAE88",
+      "path": "01-核心引擎/stub-function.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "2E0C31D76ECD02495B428F2AF8C53255CE4B97004CD7EFE81A51CFAB0B17D5D0",
+      "sanitizedSha256": "2E0C31D76ECD02495B428F2AF8C53255CE4B97004CD7EFE81A51CFAB0B17D5D0",
+      "normalizedSha256": "2E0C31D76ECD02495B428F2AF8C53255CE4B97004CD7EFE81A51CFAB0B17D5D0",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.93172B17",
+      "path": "02-数据结构/combat-data-structure.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "37ECD50AE2FF3E94263D57D9B32E90449C650A25E9AE2E00B8660C4F913F7C7D",
+      "sanitizedSha256": "37ECD50AE2FF3E94263D57D9B32E90449C650A25E9AE2E00B8660C4F913F7C7D",
+      "normalizedSha256": "37ECD50AE2FF3E94263D57D9B32E90449C650A25E9AE2E00B8660C4F913F7C7D",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.B94F5D08",
+      "path": "02-数据结构/global-variables.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "303468954BED3090EFA1930AC7D8FA691D7B45C7199B3E381719E12057A95729",
+      "sanitizedSha256": "303468954BED3090EFA1930AC7D8FA691D7B45C7199B3E381719E12057A95729",
+      "normalizedSha256": "303468954BED3090EFA1930AC7D8FA691D7B45C7199B3E381719E12057A95729",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.2AF7A919",
+      "path": "02-数据结构/strategy-data-structure.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "191AB0CF99D27FAA18619ACA6EF54D83DC6561C3CCD32D7D6BECEBDAC67B6F2A",
+      "sanitizedSha256": "191AB0CF99D27FAA18619ACA6EF54D83DC6561C3CCD32D7D6BECEBDAC67B6F2A",
+      "normalizedSha256": "191AB0CF99D27FAA18619ACA6EF54D83DC6561C3CCD32D7D6BECEBDAC67B6F2A",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.9D22E15F",
+      "path": "02-数据结构/unit-structure.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "5268934FB7778D5ADEC64A8497AEA60D26E104799F73825E2826EE01307D0E32",
+      "sanitizedSha256": "5268934FB7778D5ADEC64A8497AEA60D26E104799F73825E2826EE01307D0E32",
+      "normalizedSha256": "5268934FB7778D5ADEC64A8497AEA60D26E104799F73825E2826EE01307D0E32",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.1FA86CA3",
+      "path": "03-机制详解/attribute-reduction-on-hit.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "06D2EB183864FF3F93F4AD30C705F84FF8314F0ECFCB71FD4BEAE588078695AC",
+      "sanitizedSha256": "506C22CC1233740AB22727204AD93C4BA8088294EC77504A896696CC8840610B",
+      "normalizedSha256": "506C22CC1233740AB22727204AD93C4BA8088294EC77504A896696CC8840610B",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.E69632A0",
+      "path": "03-机制详解/auto-status-recovery.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "6BC19D8D4F6E0BD997564213E37FEDCCCC4B19C23CFFD82C295B8E93EA129ED2",
+      "sanitizedSha256": "6BC19D8D4F6E0BD997564213E37FEDCCCC4B19C23CFFD82C295B8E93EA129ED2",
+      "normalizedSha256": "6BC19D8D4F6E0BD997564213E37FEDCCCC4B19C23CFFD82C295B8E93EA129ED2",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.4C376268",
+      "path": "03-机制详解/battle-formula.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "AD28C18D3E4C6E03A419466CA7A7B912D2A5898267A6C7F0DA192434F8976CAC",
+      "sanitizedSha256": "D8A75A9161706C21CDFFDEFA861BA7070FE26E646E517EE8456E7AF3F8C9643C",
+      "normalizedSha256": "D8A75A9161706C21CDFFDEFA861BA7070FE26E646E517EE8456E7AF3F8C9643C",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.EA20A6CD",
+      "path": "03-机制详解/chase-attack.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "BA576A4782B2F616B938E04E94FF1C24501E44A66C60C511BC68E7EBA37888AC",
+      "sanitizedSha256": "087435E46E251A0053077908CC24387FAE9C4884551152FA1F9FC49FCAEC9508",
+      "normalizedSha256": "087435E46E251A0053077908CC24387FAE9C4884551152FA1F9FC49FCAEC9508",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.8B13DD43",
+      "path": "03-机制详解/critical-hit.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "DEF8095345B5FC7E7C101300FAE7749F2DC378BCD7AC9ADE37CD2BB0B8972C0E",
+      "sanitizedSha256": "BE24A8864443BB73FE0E7875C9146380BA50468C3037D2DEFF46530D50F22759",
+      "normalizedSha256": "BE24A8864443BB73FE0E7875C9146380BA50468C3037D2DEFF46530D50F22759",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.E0DB2386",
+      "path": "03-机制详解/double-attack.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "EF06D5CC97C648F704FD3A04FBCE5589F8B9CAE5A8EED4D62736ED47ED0B236F",
+      "sanitizedSha256": "EF06D5CC97C648F704FD3A04FBCE5589F8B9CAE5A8EED4D62736ED47ED0B236F",
+      "normalizedSha256": "EF06D5CC97C648F704FD3A04FBCE5589F8B9CAE5A8EED4D62736ED47ED0B236F",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.288EB3DC",
+      "path": "03-机制详解/effect-value.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "252FC57179BBDC271F3684AF1024EE1920AA1F231FAC8FDE913E68D26DE66695",
+      "sanitizedSha256": "252FC57179BBDC271F3684AF1024EE1920AA1F231FAC8FDE913E68D26DE66695",
+      "normalizedSha256": "252FC57179BBDC271F3684AF1024EE1920AA1F231FAC8FDE913E68D26DE66695",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.930E3121",
+      "path": "03-机制详解/image-switch-on-attack.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "535646F16DC4E5FF8E4C0F0199BA3922277EA9EA12105098308074D02EF894F0",
+      "sanitizedSha256": "535646F16DC4E5FF8E4C0F0199BA3922277EA9EA12105098308074D02EF894F0",
+      "normalizedSha256": "535646F16DC4E5FF8E4C0F0199BA3922277EA9EA12105098308074D02EF894F0",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.7D94BCB2",
+      "path": "03-机制详解/immune-physical-attack.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "F598A01F389320B31AFC4833D640D9D69C4AF030E4B40177CE4AE7BC4256C7DB",
+      "sanitizedSha256": "F598A01F389320B31AFC4833D640D9D69C4AF030E4B40177CE4AE7BC4256C7DB",
+      "normalizedSha256": "F598A01F389320B31AFC4833D640D9D69C4AF030E4B40177CE4AE7BC4256C7DB",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.D49AC91C",
+      "path": "03-机制详解/mass-slaughter.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "2B246550CD76DAC69B0C3A7FEAD4486B11ABA152860A814AA96D9D4AB8285149",
+      "sanitizedSha256": "2B246550CD76DAC69B0C3A7FEAD4486B11ABA152860A814AA96D9D4AB8285149",
+      "normalizedSha256": "2B246550CD76DAC69B0C3A7FEAD4486B11ABA152860A814AA96D9D4AB8285149",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.9AF13E22",
+      "path": "03-机制详解/overbearing-on-crit.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "616640292FDAA4DE3AAEADF58DBA8B657F5A836187755A0C549D305D5A7FDD83",
+      "sanitizedSha256": "616640292FDAA4DE3AAEADF58DBA8B657F5A836187755A0C549D305D5A7FDD83",
+      "normalizedSha256": "616640292FDAA4DE3AAEADF58DBA8B657F5A836187755A0C549D305D5A7FDD83",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.77143C39",
+      "path": "03-机制详解/physical-attack.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "48EFB1D1225BF8EBC453CAAAF24BE8C7D172425E01B80194F8A9C4737FF1396B",
+      "sanitizedSha256": "48EFB1D1225BF8EBC453CAAAF24BE8C7D172425E01B80194F8A9C4737FF1396B",
+      "normalizedSha256": "48EFB1D1225BF8EBC453CAAAF24BE8C7D172425E01B80194F8A9C4737FF1396B",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.CB6B6B77",
+      "path": "03-机制详解/random-status-attack.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "7B836CB734E3D551042B49B91B0B21104C1B9C44297DB3CD195B2CB168E7DD22",
+      "sanitizedSha256": "36D9CF5FB87BD24EBCA41861E71FB6687CD50E15BB2FFE3D2C58CD30B3020B06",
+      "normalizedSha256": "36D9CF5FB87BD24EBCA41861E71FB6687CD50E15BB2FFE3D2C58CD30B3020B06",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.46C3C07C",
+      "path": "03-机制详解/second-action.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "45ADE2F2AE2F2DD8948F5005A4346F55C087BDEC93FB02DDB91A34E9D41A2C9A",
+      "sanitizedSha256": "45ADE2F2AE2F2DD8948F5005A4346F55C087BDEC93FB02DDB91A34E9D41A2C9A",
+      "normalizedSha256": "45ADE2F2AE2F2DD8948F5005A4346F55C087BDEC93FB02DDB91A34E9D41A2C9A",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.630A8849",
+      "path": "03-机制详解/strategy-random-status.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "0AF0B17404108F85E066B7A65B74EEAA95F1C54FF0BDB49D90F9E1284D9CCB9E",
+      "sanitizedSha256": "0AF0B17404108F85E066B7A65B74EEAA95F1C54FF0BDB49D90F9E1284D9CCB9E",
+      "normalizedSha256": "0AF0B17404108F85E066B7A65B74EEAA95F1C54FF0BDB49D90F9E1284D9CCB9E",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.EF15C6C7",
+      "path": "04-函数速查/function-index.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "6FA619FF3B7B6AEA3B25DAC5891DC6F582AEB6DA463438A9324E3511584F5CBC",
+      "sanitizedSha256": "6FA619FF3B7B6AEA3B25DAC5891DC6F582AEB6DA463438A9324E3511584F5CBC",
+      "normalizedSha256": "6FA619FF3B7B6AEA3B25DAC5891DC6F582AEB6DA463438A9324E3511584F5CBC",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.972CFCE2",
+      "path": "05-教程指南/AI改造工作协议.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "B3B18C86F749C9E03EA47981196C55009FEC7CAB3E1737F88355EF6724F64F6A",
+      "sanitizedSha256": "B3B18C86F749C9E03EA47981196C55009FEC7CAB3E1737F88355EF6724F64F6A",
+      "normalizedSha256": "B3B18C86F749C9E03EA47981196C55009FEC7CAB3E1737F88355EF6724F64F6A",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.1A56A0F9",
+      "path": "05-教程指南/beginner-guide.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "4E23E9C39C9F16022664C6BAFD8F587F55C80733D782B43998E08F9F7C0F71EC",
+      "sanitizedSha256": "8667060F57B1AFDEFAE34923FFAD53A2608E467FEDDD4224C75CCE7A6D10DC63",
+      "normalizedSha256": "8667060F57B1AFDEFAE34923FFAD53A2608E467FEDDD4224C75CCE7A6D10DC63",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.0EF657A9",
+      "path": "05-教程指南/injection-format.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "BD36469CF52E9EEF71A1E116BE98A5DF4F6A05736A90D42CFD0183C829606291",
+      "sanitizedSha256": "BD36469CF52E9EEF71A1E116BE98A5DF4F6A05736A90D42CFD0183C829606291",
+      "normalizedSha256": "BD36469CF52E9EEF71A1E116BE98A5DF4F6A05736A90D42CFD0183C829606291",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.D6078CD1",
+      "path": "05-教程指南/offset-calculation.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "7B4F4BAB23E574861AF6861DB4AD4B8D97B09BB91133CFEFC4FC22853C6C0558",
+      "sanitizedSha256": "7B4F4BAB23E574861AF6861DB4AD4B8D97B09BB91133CFEFC4FC22853C6C0558",
+      "normalizedSha256": "7B4F4BAB23E574861AF6861DB4AD4B8D97B09BB91133CFEFC4FC22853C6C0558",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.D024F88B",
+      "path": "05-教程指南/定位与改造方法论.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "5ABEF426BCD1ED5389195818AC449C30F0706FB1DFA6B364586649BDE603C58A",
+      "sanitizedSha256": "5ABEF426BCD1ED5389195818AC449C30F0706FB1DFA6B364586649BDE603C58A",
+      "normalizedSha256": "5ABEF426BCD1ED5389195818AC449C30F0706FB1DFA6B364586649BDE603C58A",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.6815F2B0",
+      "path": "05-教程指南/术语表.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "45A38FA2785F6237FBDB61A32AAF43AE4796C24DA2A5AE92941C2F52C373705B",
+      "sanitizedSha256": "45A38FA2785F6237FBDB61A32AAF43AE4796C24DA2A5AE92941C2F52C373705B",
+      "normalizedSha256": "45A38FA2785F6237FBDB61A32AAF43AE4796C24DA2A5AE92941C2F52C373705B",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.23CCE6F1",
+      "path": "05-教程指南/症状定位反查表.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "7C3AE52B663DF29B112A802DF12DD2493C94259487F87C15323E5EB85F0AB0B4",
+      "sanitizedSha256": "7C3AE52B663DF29B112A802DF12DD2493C94259487F87C15323E5EB85F0AB0B4",
+      "normalizedSha256": "7C3AE52B663DF29B112A802DF12DD2493C94259487F87C15323E5EB85F0AB0B4",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.C7018BAC",
+      "path": "05-教程指南/第一个补丁实战.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "BB9CDC502DF5D22C0B246742DD6A53892BB77ADEDC239A3E81ED325352DB082B",
+      "sanitizedSha256": "BB9CDC502DF5D22C0B246742DD6A53892BB77ADEDC239A3E81ED325352DB082B",
+      "normalizedSha256": "BB9CDC502DF5D22C0B246742DD6A53892BB77ADEDC239A3E81ED325352DB082B",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.0D67211A",
+      "path": "06-陷阱清单/pitfalls-and-checklist.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "AA2885D6A866E6BC1F737DDD7C63FAC4466B4E1B9717E3A23B9A91A7051040D1",
+      "sanitizedSha256": "AA2885D6A866E6BC1F737DDD7C63FAC4466B4E1B9717E3A23B9A91A7051040D1",
+      "normalizedSha256": "AA2885D6A866E6BC1F737DDD7C63FAC4466B4E1B9717E3A23B9A91A7051040D1",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.39276272",
+      "path": "07-系统模块/剧本指令表.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "D57CC5E1D97F73A101326E9D0DB4DB8E2D6A039A03F8353CEF192AA27EED6C6E",
+      "sanitizedSha256": "D57CC5E1D97F73A101326E9D0DB4DB8E2D6A039A03F8353CEF192AA27EED6C6E",
+      "normalizedSha256": "D57CC5E1D97F73A101326E9D0DB4DB8E2D6A039A03F8353CEF192AA27EED6C6E",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.FBADE671",
+      "path": "07-系统模块/剧本系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "BF0BAB084D90E157B5157AA1397B2DD679E4CBD3AF1EC797E8512107EF95174B",
+      "sanitizedSha256": "BF0BAB084D90E157B5157AA1397B2DD679E4CBD3AF1EC797E8512107EF95174B",
+      "normalizedSha256": "BF0BAB084D90E157B5157AA1397B2DD679E4CBD3AF1EC797E8512107EF95174B",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.95CD2849",
+      "path": "07-系统模块/双辅助系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "399D36E9D9EB351DE9AEBE7A154C7FC6E908415700EB5ECF0B3FA6A298D66FB8",
+      "sanitizedSha256": "399D36E9D9EB351DE9AEBE7A154C7FC6E908415700EB5ECF0B3FA6A298D66FB8",
+      "normalizedSha256": "399D36E9D9EB351DE9AEBE7A154C7FC6E908415700EB5ECF0B3FA6A298D66FB8",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.6C23121B",
+      "path": "07-系统模块/存档母表与版本迁移.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "B490EEA0457E59D5FBBD4C00B758CF16A609A1D4B92DDB1F59A0392441EA3492",
+      "sanitizedSha256": "B490EEA0457E59D5FBBD4C00B758CF16A609A1D4B92DDB1F59A0392441EA3492",
+      "normalizedSha256": "B490EEA0457E59D5FBBD4C00B758CF16A609A1D4B92DDB1F59A0392441EA3492",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.6329368B",
+      "path": "07-系统模块/引擎通用化与调试.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "646CAB073CD9E15C648187926719D9B8794655C290ABC167DF7879B0B7A4BBC1",
+      "sanitizedSha256": "646CAB073CD9E15C648187926719D9B8794655C290ABC167DF7879B0B7A4BBC1",
+      "normalizedSha256": "646CAB073CD9E15C648187926719D9B8794655C290ABC167DF7879B0B7A4BBC1",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.2505FD88",
+      "path": "07-系统模块/必杀系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "9826F1FBE81518F79DDE3B96EB195AA4D0497611E8F2E290245203A98D6747B3",
+      "sanitizedSha256": "9826F1FBE81518F79DDE3B96EB195AA4D0497611E8F2E290245203A98D6747B3",
+      "normalizedSha256": "9826F1FBE81518F79DDE3B96EB195AA4D0497611E8F2E290245203A98D6747B3",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.BF067E77",
+      "path": "07-系统模块/战斗特技补丁.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "E1633313F02C4191B43016984EF6C56139B94DBEDA23FB9B875F7A7B6BBC9742",
+      "sanitizedSha256": "E1633313F02C4191B43016984EF6C56139B94DBEDA23FB9B875F7A7B6BBC9742",
+      "normalizedSha256": "E1633313F02C4191B43016984EF6C56139B94DBEDA23FB9B875F7A7B6BBC9742",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.2CFF9A3B",
+      "path": "07-系统模块/换回合优化.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "79469195427741A6C331EF56F26F039ACD575765E7C3E6406A3945EF117A24FD",
+      "sanitizedSha256": "79469195427741A6C331EF56F26F039ACD575765E7C3E6406A3945EF117A24FD",
+      "normalizedSha256": "79469195427741A6C331EF56F26F039ACD575765E7C3E6406A3945EF117A24FD",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.CEA82D02",
+      "path": "07-系统模块/改名与图鉴情报.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "D97335AC736875BF61124DCD72E90B1C49D8461018768FDCA8C6320D4238553D",
+      "sanitizedSha256": "D97335AC736875BF61124DCD72E90B1C49D8461018768FDCA8C6320D4238553D",
+      "normalizedSha256": "D97335AC736875BF61124DCD72E90B1C49D8461018768FDCA8C6320D4238553D",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.DC5A9080",
+      "path": "07-系统模块/特技系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "4620E44601B4CD3D6F4D61B08B0CBFD6098AA3A97999E6559CCACC84F38A405C",
+      "sanitizedSha256": "4620E44601B4CD3D6F4D61B08B0CBFD6098AA3A97999E6559CCACC84F38A405C",
+      "normalizedSha256": "4620E44601B4CD3D6F4D61B08B0CBFD6098AA3A97999E6559CCACC84F38A405C",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.7F14EEF0",
+      "path": "07-系统模块/绝技系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "C7215E57BBCFD774CAE95A77839AC980898564EC0DC518086F80099AFFE1BCB4",
+      "sanitizedSha256": "C7215E57BBCFD774CAE95A77839AC980898564EC0DC518086F80099AFFE1BCB4",
+      "normalizedSha256": "C7215E57BBCFD774CAE95A77839AC980898564EC0DC518086F80099AFFE1BCB4",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.EA6BA0AF",
+      "path": "07-系统模块/羁绊系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "6C08725D353C9302093E60C33C36914A0E86AC57C23388F20963265D463A6989",
+      "sanitizedSha256": "6C08725D353C9302093E60C33C36914A0E86AC57C23388F20963265D463A6989",
+      "normalizedSha256": "6C08725D353C9302093E60C33C36914A0E86AC57C23388F20963265D463A6989",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.FEB80EA2",
+      "path": "07-系统模块/觉醒系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "392AE2F1D31EA1D6151C3C7182080C6587B8D66BD77BB81739DC441E3E05268B",
+      "sanitizedSha256": "392AE2F1D31EA1D6151C3C7182080C6587B8D66BD77BB81739DC441E3E05268B",
+      "normalizedSha256": "392AE2F1D31EA1D6151C3C7182080C6587B8D66BD77BB81739DC441E3E05268B",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    },
+    {
+      "id": "src.local-kb-workspace-2026-12-04.7441A9A8",
+      "path": "07-系统模块/面板布局系统.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "B060EBBE55FB62F07D871F69AE925B0D954A7787848245584385B2D638B9DD8C",
+      "sanitizedSha256": "B060EBBE55FB62F07D871F69AE925B0D954A7787848245584385B2D638B9DD8C",
+      "normalizedSha256": "B060EBBE55FB62F07D871F69AE925B0D954A7787848245584385B2D638B9DD8C",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    }
+  ],
+  "stripTrailingWhitespace": true,
+  "note": "不修改历史快照回执；本回执只记录本轮工作区快照。"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "entityType": "mechanism",
+  "profile": "profile.ccz66.guoqing.4b76",
+  "entries": [
+    {
+      "id": "mechanism.66.merit-default-read.4b76",
+      "title": "6.6 功勋加成默认值读取点位于 push 立即数",
+      "aliases": [
+        "0x44D52F",
+        "merit-default-read",
+        "功勋默认值"
+      ],
+      "versions": [
+        "6.6"
+      ],
+      "profile": "profile.ccz66.guoqing.4b76",
+      "status": "candidate",
+      "evidence": "static-verified+offline-regression",
+      "summary": "6.6 的功勋加成默认值必须从 0x44D52F 读取；0x44D52E 是 push 操作码 6A。1.7.3 起与 6.4/6.5 统一，避免把操作码 0x6A=106 误读并夹到 100。",
+      "constants": [
+        "0x0044D52E",
+        "0x0044D52F",
+        "0x32",
+        "0x6A"
+      ],
+      "siteAddresses": {
+        "pushOpcode": "0x0044D52E",
+        "pushImmediate": "0x0044D52F"
+      },
+      "limitations": [
+        "只对 CF9D/5BDC/4B76 三个已核对画像成立；换样本必须逐字节复核。",
+        "属于离线静态与回归证据，未做游戏内实机验收。"
+      ],
+      "relations": [
+        "patch.64.merit-bonus-immediate.cf9d"
+      ],
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    }
+  ]
+}

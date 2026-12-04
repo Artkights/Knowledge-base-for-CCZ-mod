@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "entityType": "engine-profile",
+  "profile": null,
+  "entries": [
+    {
+      "id": "profile.ccz65.standard-6.5.ac37",
+      "title": "特技标准写法所依据的 6.5 普通版样本（AC37AB3B）",
+      "aliases": [
+        "ac37-6.5-standard",
+        "skill-standard-65",
+        "AC37AB3B"
+      ],
+      "versions": [
+        "6.5"
+      ],
+      "status": "candidate",
+      "evidence": "source-reviewed",
+      "imageBase": "0x00400000",
+      "machine": "x86-pe32",
+      "sample": {
+        "file": "Ekd5.exe",
+        "size": 1222144,
+        "sha256": "AC37AB3B990E418B4A2A47473CDC53DB1753A8089DBB8FC0229DE4CF01D020CD"
+      },
+      "addressPolicy": "本画像只用于组织外部规范中的地址线索；与 5BDC78F8、F9A35758 等 6.5 样本不是同一份 exe，禁止把本画像地址写回三基底补丁器。",
+      "sourceRefs": [
+        "src.local-kb-workspace-2026-12-04.13F27280"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "entityType": "mechanism",
+  "profile": "profile.ccz66.guoqing.4b76",
+  "entries": [
+    {
+      "id": "mechanism.66.speed-patch-drift.4b76",
+      "title": "6.6 加速相关字节相对 6.4/6.5 的漂移",
+      "aliases": [
+        "66-buff-call-drift",
+        "66-float-damage-412ca1",
+        "0x43C9A2",
+        "0x412CA1"
+      ],
+      "versions": [
+        "6.6"
+      ],
+      "profile": "profile.ccz66.guoqing.4b76",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "summary": "6.6 的 buff 三回合块与 6.4/6.5 同址 0x43C9A2，但 +12 的 CALL 位移从 E8 E3 AE FF FF 漂移为 E8 B8 AE FF FF；固定 native 表回写会把调用打飞。取消浮动伤害的立即数点从 0x412CC7 移到 0x412CA1（6A 07），0x412CC7 在 6.6 是 8B 45 10。功勋加成三代共用 0x44D52F 的立即数，0x44D52E 是 push 操作码。",
+      "constants": [
+        "0x43C9A2",
+        "0x412CA0",
+        "0x412CA1",
+        "0x412CC7",
+        "0x44D52E",
+        "0x44D52F",
+        "0x43EC50"
+      ],
+      "siteAddresses": {
+        "buffBlock": "0x43C9A2",
+        "buffCallDisplacement": "0x43C9A2+12",
+        "floatDamageImmediate": "0x412CA1",
+        "floatDamageWrongSite": "0x412CC7",
+        "meritImmediate": "0x44D52F",
+        "meritOpcode": "0x44D52E"
+      },
+      "limitations": [
+        "6.6 的血条比例变量已被删除（0x43EC50 段落重写），无法移植 6.4 的比例写入。",
+        "0x44D52F 的实机效果尚未确认。",
+        "关闭任何开关必须回写初始化快照，不得套用 6.4 的 native 字节表。"
+      ],
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "receiptType": "local-kb-workspace-snapshot",
+  "date": "2026-12-04",
+  "sourceRoot": "工具整合包/特技标准写法-20261204",
+  "snapshotPrefix": "sources/skill-standard-20261204",
+  "documentCount": 1,
+  "publishedTextCount": 1,
+  "excludedBinaryCount": 0,
+  "excludedArtifactCount": 0,
+  "alreadyCoveredBySnapshot": 0,
+  "alreadyCoveredByEvidence": 0,
+  "dedupedBySha256": 0,
+  "sanitizedTextCount": 0,
+  "encodingConverted": [],
+  "excluded": [],
+  "entries": [
+    {
+      "id": "src.local-kb-workspace-2026-12-04.13F27280",
+      "path": "特技标准写法.md",
+      "refresh_id": null,
+      "encoding": "utf-8-sig",
+      "originalSha256": "58D23DAA4651C4E559109F4228C2554BF9D85BEECB91CFEE4BC60BD08CB0B41D",
+      "sanitizedSha256": "58D23DAA4651C4E559109F4228C2554BF9D85BEECB91CFEE4BC60BD08CB0B41D",
+      "normalizedSha256": "58D23DAA4651C4E559109F4228C2554BF9D85BEECB91CFEE4BC60BD08CB0B41D",
+      "replacements": {
+        "drivePrefix": 0,
+        "userDirectory": 0
+      }
+    }
+  ],
+  "stripTrailingWhitespace": true,
+  "note": "不修改历史快照回执；本回执只记录本轮工作区快照。"
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "entityType": "workflow",
+  "entries": [
+    {
+      "id": "workflow.65.skill-standard-patch.ac37",
+      "title": "特技标准写法的候选实现与验收流程",
+      "versions": [
+        "6.5"
+      ],
+      "status": "candidate",
+      "evidence": "source-reviewed",
+      "profile": "profile.ccz65.standard-6.5.ac37",
+      "goal": "在绑定 AC37 画像的前提下，按统一 ABI、号位、代码洞与验收门禁实现特技补丁。",
+      "inputs": [
+        "特技名与特技号",
+        "特效值 N 与边界",
+        "判定入口与压栈顺序",
+        "钩子原始字节与代码洞范围",
+        "配置字节与回滚方案"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "action": "确认样本 SHA 为 AC37AB3B990E418B4A2A47473CDC53DB1753A8089DBB8FC0229DE4CF01D020CD。",
+          "artifact": "画像核对记录"
+        },
+        {
+          "order": 2,
+          "action": "选择个人/宝物通道并检查空号：个人号未分配写 FF，宝物号 00 表示不启用宝物通道。",
+          "artifact": "号位分配表"
+        },
+        {
+          "order": 3,
+          "action": "按四参 ABI 构造判定调用；数值计算用读值标志 0，存在性判断用哨兵 0x64 的读值标志 1。",
+          "artifact": "判定调用片段"
+        },
+        {
+          "order": 4,
+          "action": "选择模板并实现钩子，按 rel32 = 目标 - (钩子 + 5) 计算跳转，覆盖长度必须等于原指令长度。",
+          "artifact": "站点字节表"
+        },
+        {
+          "order": 5,
+          "action": "检查代码洞可用区与绝对禁区，避免覆盖用户手工区或与其他特技冲突。",
+          "artifact": "代码洞冲突检查表"
+        },
+        {
+          "order": 6,
+          "action": "按 GBK/ASCII 保存补丁文本，install.ini 使用 UTF-16LE+BOM，并写齐七项注释。",
+          "artifact": "补丁交付文本"
+        },
+        {
+          "order": 7,
+          "action": "验证启动、触发、N=0、非拥有者、预览/AI 一致性与非目标功能回归。",
+          "artifact": "验收记录"
+        }
+      ],
+      "gates": [
+        "样本不符时全部地址重新定位",
+        "读值标志 1 只做存在性判断，不得参与数值计算",
+        "未分配个人号写 00 视为错误",
+        "任一验收项失败不得交付"
+      ],
+      "outputs": [
+        "符合模板的补丁文本",
+        "站点与代码洞字节清单",
+        "验收与回滚记录"
+      ],
+      "rollback": [
+        "保存安装前 exe 与配置文件副本",
+        "按站点恢复原始字节",
+        "复核补丁文本与 exe 字节一致"
+      ],
+      "writePolicy": "候选流程；绑定 AC37 画像，禁止自动写回 5BDC、F9A 或 CF9D/4B76 等三基底画像。",
+      "sourceRefs": [
+        "src.local-kb-workspace-2026-12-04.13F27280"
+      ]
+    }
+  ]
+}

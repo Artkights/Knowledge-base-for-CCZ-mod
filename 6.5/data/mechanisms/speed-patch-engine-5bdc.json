@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "entityType": "mechanism",
+  "profile": "profile.ccz65.jiaqiangban.5bdc",
+  "entries": [
+    {
+      "id": "mechanism.65.wait-wrapper.5bdc",
+      "title": "6.5 公共等待包装器与战场 S 原地改写",
+      "aliases": [
+        "65-wait-wrapper",
+        "0x42C4E0",
+        "0x42C4E8",
+        "super-s-nop-65"
+      ],
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.jiaqiangban.5bdc",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "summary": "6.5 的公共等待包装器位于 0x42C4E0（55 8B EC B9 <ctx> E8 rel32 85 C0 75 07 E8 <pump> EB EB 5D C3），内部 CALL 在 0x42C4E8，目标 0x4750E0。八字节形状与 6.4 一致（仅 CALL 目标不同），短跳复用 0x42C4F0 的 07 后落在 0x42C4F8 的 5D C3，因此战场 S 可以直接用 6.4 的原地块，不必依赖调用者白名单。",
+      "constants": [
+        "0x42C4E0",
+        "0x42C4E8",
+        "0x42C4EF",
+        "0x42C4F0",
+        "0x42C4F8",
+        "0x4750E0",
+        "0x47EAC4"
+      ],
+      "identity": "包装器序言 55 8B EC 后紧跟 B9 <4B1B18>（6.4/6.5 专有），6.6 的同一包装器没有该 mov ecx；0x42C4E8 处 E8 的相对目标为 0x4750E0，且 0x42C4F8 必须是 5D C3。",
+      "siteAddresses": {
+        "waitWrapper": "0x42C4E0",
+        "waitCall": "0x42C4E8",
+        "waitBranch": "0x42C4EF",
+        "branchDisplacement": "0x42C4F0",
+        "shortJumpLanding": "0x42C4F8",
+        "nativeStage": "0x4750E0",
+        "pump": "0x47EAC4",
+        "timerContext": "0x4B1B18"
+      },
+      "limitations": [
+        "原地改写去掉重入节流；地图光标循环若经过同一包装器可能自旋，需运行时观察。",
+        "6.5 的调用者白名单只有 16 条且无 0xFF 兜底，改造前不能作为唯一判据。"
+      ],
+      "relations": [
+        "patch.65.super-s-nop.5bdc",
+        "mechanism.65.option-switch-block.5bdc"
+      ],
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    },
+    {
+      "id": "mechanism.65.option-switch-block.5bdc",
+      "title": "6.5 选项数组 0x501A65 与标签表 0x4BEEC0",
+      "aliases": [
+        "65-option-block",
+        "0x501A65",
+        "0x4BEEC0",
+        "life-bar-toggle"
+      ],
+      "versions": [
+        "6.5"
+      ],
+      "profile": "profile.ccz65.jiaqiangban.5bdc",
+      "status": "candidate",
+      "evidence": "static-verified",
+      "summary": "0x501A65 起是 32 字节选项数组（本样本 18 项），标签表同址 0x4BEEC0（步长 0x10，GBK）。启动时整块复制到工作副本 0x500FA4，写模板不改工作副本，改动需重开游戏或重进常规设置。+3/+4/+5 的默认值在 6.4 是 01、在 6.5/6.6 是 00；槽 0 的显示极性在三代之间相反。",
+      "constants": [
+        "0x501A65",
+        "0x501A70",
+        "0x500FA4",
+        "0x4BEEC0",
+        "0x44D881"
+      ],
+      "siteAddresses": {
+        "optionBlock": "0x501A65",
+        "workingCopy": "0x500FA4",
+        "labelTable": "0x4BEEC0",
+        "labelIndexer": "0x44D881"
+      },
+      "limitations": [
+        "槽 0（生命条）在 6.5 的标签是“显示生命条”，与 6.4 的“不显示生命条”极性相反，未实机确认前不应写入。",
+        "0x500FA4 会被存档回灌，不得写入。"
+      ],
+      "relations": [
+        "mechanism.65.wait-wrapper.5bdc"
+      ],
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    }
+  ]
+}

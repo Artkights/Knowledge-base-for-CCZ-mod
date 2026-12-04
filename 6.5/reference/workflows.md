@@ -2,7 +2,7 @@
 
 <!-- GENERATED: tools/build_reference.py; DO NOT EDIT -->
 
-结构化事实来源：`6.5/data/workflows/anchor-based-reference-tracing.json`、`6.5/data/workflows/data-manager-exchange-resources.json`、`6.5/data/workflows/data-manager-formulas.json`、`6.5/data/workflows/data-manager-workflows.json`、`6.5/data/workflows/local-review-20261028.json`、`6.5/data/workflows/production-workflows.json`、`6.5/data/workflows/reverse-engineering-methods.json`
+结构化事实来源：`6.5/data/workflows/anchor-based-reference-tracing.json`、`6.5/data/workflows/data-manager-exchange-resources.json`、`6.5/data/workflows/data-manager-formulas.json`、`6.5/data/workflows/data-manager-workflows.json`、`6.5/data/workflows/external-engine-methodology-20261204.json`、`6.5/data/workflows/local-review-20261028.json`、`6.5/data/workflows/production-workflows.json`、`6.5/data/workflows/reverse-engineering-methods.json`、`6.5/data/workflows/skill-standard-patch-ac37-20261204.json`
 
 ## 函数锚点引用追踪与消费者闭合工作流
 
@@ -392,6 +392,47 @@ ID: `workflow.data-manager.item-category-editing`；状态: `canonical`；证据
 
 - 提交前保留全部关联文件内容/SHA及工作区历史快照；任何边界、源SHA、Codec复读或非目标字节比较失败都拒绝提交或恢复整个事务。
 - 回归只改临时副本，结束删除；原始基底不参与受控测试编辑，保留截图/日志供定位。
+
+## 外部引擎知识库的逐样本定位方法论
+
+ID: `workflow.65.engine-kb-methodology-20261204`；状态: `candidate`；证据: `source-reviewed`
+
+目标：在样本画像不明或地址漂移时，用可复核的定位与安全注入流程替代固定地址照抄。
+
+输入：
+
+- 症状描述或目标效果
+- 待分析样本 exe 的 SHA256 与字节数
+- 反汇编器与字节比较工具
+- 外部知识库中的方法论文档（仅作线索）
+
+步骤：
+
+1. 用症状反查表把现象映射到可能的机制链，而不是直接锁定某个 VA。
+2. 核对样本画像 SHA 与字节数，确认外部资料地址是否来自同一 exe。
+3. 用签名、调用链、字符串或指令形状在目标样本中重新定位站点。
+4. 按 E8/E9 相对偏移规则计算跳转，长度不足时补 NOP。
+5. 检查代码洞、绝对禁区、栈平衡、__thiscall 与自修改风险。
+6. 小步写入并逐字节复读，运行静态/离线回归与功能反向验证。
+
+门禁：
+
+- 画像 SHA 不一致时不得沿用外部 VA
+- 未取得原始字节与指令边界时不得标为可自动写入
+- 任一安全注入检查失败即停止
+
+产物：
+
+- 绑定画像的站点表
+- 原始字节与替换字节记录
+- 可重复执行的验证清单
+- 回滚说明
+
+回滚：
+
+- 保存改动前字节快照
+- 按站点逐项恢复原始字节
+- 复读恢复结果并确认差异为零
 
 ## 人物R/S实际变更同步磁盘存档与分组回滚
 
@@ -881,3 +922,46 @@ ID: `workflow.65pl.engine-feature-development`；状态: `candidate`；证据: `
 - 逆序恢复写入站点和页保护
 - 恢复测试副本/存档
 - 删除未通过证据门禁的自动配置
+
+## 特技标准写法的候选实现与验收流程
+
+ID: `workflow.65.skill-standard-patch.ac37`；状态: `candidate`；证据: `source-reviewed`
+
+目标：在绑定 AC37 画像的前提下，按统一 ABI、号位、代码洞与验收门禁实现特技补丁。
+
+输入：
+
+- 特技名与特技号
+- 特效值 N 与边界
+- 判定入口与压栈顺序
+- 钩子原始字节与代码洞范围
+- 配置字节与回滚方案
+
+步骤：
+
+1. 确认样本 SHA 为 AC37AB3B990E418B4A2A47473CDC53DB1753A8089DBB8FC0229DE4CF01D020CD。
+2. 选择个人/宝物通道并检查空号：个人号未分配写 FF，宝物号 00 表示不启用宝物通道。
+3. 按四参 ABI 构造判定调用；数值计算用读值标志 0，存在性判断用哨兵 0x64 的读值标志 1。
+4. 选择模板并实现钩子，按 rel32 = 目标 - (钩子 + 5) 计算跳转，覆盖长度必须等于原指令长度。
+5. 检查代码洞可用区与绝对禁区，避免覆盖用户手工区或与其他特技冲突。
+6. 按 GBK/ASCII 保存补丁文本，install.ini 使用 UTF-16LE+BOM，并写齐七项注释。
+7. 验证启动、触发、N=0、非拥有者、预览/AI 一致性与非目标功能回归。
+
+门禁：
+
+- 样本不符时全部地址重新定位
+- 读值标志 1 只做存在性判断，不得参与数值计算
+- 未分配个人号写 00 视为错误
+- 任一验收项失败不得交付
+
+产物：
+
+- 符合模板的补丁文本
+- 站点与代码洞字节清单
+- 验收与回滚记录
+
+回滚：
+
+- 保存安装前 exe 与配置文件副本
+- 按站点恢复原始字节
+- 复核补丁文本与 exe 字节一致

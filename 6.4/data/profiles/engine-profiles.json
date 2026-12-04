@@ -71,6 +71,30 @@
         "src.dm.scan-performance-summary-20261027",
         "src.dm.scan-performance-metrics-20261027"
       ]
+    },
+    {
+      "id": "profile.ccz64.xisui.cf9d",
+      "title": "曹操传 6.4 洗隋样本（CF9DDABF）",
+      "aliases": [
+        "64-xisui-cf9d",
+        "ccz64-cf9d"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "status": "candidate",
+      "evidence": "static-verified",
+      "imageBase": "0x00400000",
+      "machine": "x86-pe32",
+      "sample": {
+        "file": "Ekd5.exe",
+        "size": 1162240,
+        "sha256": "CF9DDABF13E03DF04169BA61A58491F7E4E6D722BA13718778038224ECF252D3"
+      },
+      "addressPolicy": "本文 VA 仅对该 SHA 样本成立；与 profile.ccz64.xisui.9112 是不同样本，地址不得互换。",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
     }
   ]
 }

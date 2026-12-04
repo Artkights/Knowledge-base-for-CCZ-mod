@@ -1,1885 +1,2108 @@
 {
-  "schemaVersion": 1,
-  "entityType": "research-gap",
-  "profile": null,
-  "entries": [
-    {
-      "id": "research.66.xinnai12.strategy-effect-open-questions.8ba1",
-      "title": "信奈 12 关版策略特效链的运行时待确认点",
-      "versions": [
-        "6.6"
-      ],
-      "profile": "profile.ccz66.xinnai12.local.8ba1",
-      "status": "open",
-      "evidence": "static-verified-partial",
-      "known": [
-        "0x42518F 双态入口、0x4101D9/0x41301E 两条查询路径、0x413009/0x40BF2F 四种合并模式已静态闭环",
-        "0x50E000 的同尺寸装备分配表在文件内全 0；写入点为 0x411C4A（0x47D8DF 函数指针表第 10 项，调度器 0x47D89E 在 0x47D8C8 用 call [eax*4+0x47D8DF] 间接调用），0x411CB5..0x411CD3 以 0x50E000+id*16 写 4 字节组",
-        "0x43C01D 的 [ebp+0xc] 已确认是目标人物记录：[ebp+8]=目标战场单位，0x40658F 把目标单位转成人物记录后作为 arg2；ECX 才是施法者",
-        "0x43B680 的 ECX 歧义已排除：该调用点在 0x43B617 子函数内，入口把 ECX（攻方单位）保存到 [ebp-8]，查询对象正确；0x43B730 内的 [ebp-8] 才是策略类型",
-        "装备槽语义已由 0x4065F0/0x4032DF 的调用点确认：+0x2E+3i = 装备 ID，+0x2F+3i = 等级，+0x30+3i = 经验；0x407AED 对槽 0/1 把等级作为 0x4200F5 的 EDX 参数、对槽 2 用装备 ID",
-        "0x43C7CB 的函数体是 (arg+0xEA,0,1,0) 降能力标记查询；E8 调用点与 4 字节地址指针表扫描均为 0 命中，倾向为未被引用的候选代码",
-        "0x4130F8 只被 0x41307D 调用，是 3 字节记录/调色板扫描，不属于策略特效查询链"
-      ],
-      "needed": [
-        "确认 0x47D8DF 跳表第 10 项对应的脚本/命令索引与触发条件（属于运行时脚本语义，不是静态代码缺口）"
-      ],
-      "sourceRefs": [
-        "src.ccz66.xinnai12.ekd5.8ba1"
-      ]
-    },
-    {
-      "id": "research.65.physical-recovery-hook-contract",
-      "title": "补齐 0x00418335 物理回复 Hook 的完整桩契约",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "address-known",
-      "known": [
-        "入口 0x00418335",
-        "旧主体 0x004528FC..0x004529A6"
-      ],
-      "needed": [
-        "完整旧字节",
-        "覆盖指令边界",
-        "寄存器/flags/栈保存",
-        "回跳点",
-        "桩重定位"
-      ],
-      "sourceRefs": [
-        "src.ccz.runtime-registry"
-      ]
-    },
-    {
-      "id": "research.65.strategy-fields",
-      "title": "补齐策略运行时 68 行边界与未验证 UI 选项",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "static-verified-partial",
-      "known": [
-        "文件表 Data.e5+0xB204 共 144 行×0x61，运行时 0x4A3E77 只初始化 0x44=68 行",
-        "0x484002 = 0x4A3E77 + id*0x61，无上界检查",
-        "0x40D73C 加载循环重排字段：文件 +0x0B..+0x0F → 运行时 +0x0F/+0x0B/+0x0C/+0x0D/+0x0E",
-        "文件 +0x0F 是 MP，运行时 +0x0E 是 MP；KB fn.65.strategy-mp-cost 结论正确",
-        "文件 +0x0B 类型、+0x0C 对象、+0x0D 范围、+0x0E 穿透、+0x10 图标、+0x11..+0x60 学习等级"
-      ],
-      "needed": [
-        "确认 ID>=68 是否会被脚本或其他非 0x484002 路径读取",
-        "确认“施展对象”5/6 是否在未覆盖的版本/分支中使用",
-        "确认 6.6 的 0xA2CE0 bit1 语义",
-        "确认穿透范围位掩码 7 与组合位的界面显示约定"
-      ],
-      "sourceRefs": [
-        "src.ccz65.3890.ekd5",
-        "src.research.strategy-attribute-verification-20261111"
-      ]
-    },
-    {
-      "id": "research.65pl.engine-profile",
-      "title": "建立 6.5pl 独立引擎画像",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "sample-not-reviewed",
-      "known": [
-        "本地存在 6.5pl 作品样本，但不在本轮三套源码的已验证画像中"
-      ],
-      "needed": [
-        "样本 SHA256",
-        "PE/版本资源",
-        "核心函数语义签名",
-        "表基址/步长",
-        "与 6.5 差异"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.66.autosave-battle-statistics-runtime",
-      "title": "6.6自动档与战斗统计在游戏内的最终结果验收",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "source-reviewed",
-      "known": [
-        "源文档有离线模型与动态定位设计；回复统计改为我方目标最终HP增加量，追加攻击在实际结果段去重。",
-        "本轮不把未绑定完整EXE SHA的回归地址装入通用6.6函数事实。"
-      ],
-      "needed": [
-        "明确每个被测EXE/补丁模块SHA和原字节",
-        "完成自疗/过量/多目标/暴击/取消预览/读档重置的画面内存对照",
-        "注入只读/空间不足/保存中断/索引损坏并保持原生档可用"
-      ],
-      "sourceRefs": [
-        "src.local-review.251bf877d0de22c3"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "research.66.f20c.axe16-duel-third-consumer",
-      "title": "F20C无敌大斧第三项斗将N次的独立消费者待证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "consumer-unverified",
-      "known": [
-        "精确F20C样本物品16装备selector37、原始N50。HP原生路径与个人效果2拥有模式恢复独立引用37已经静态确认。",
-        "用户提到的第三项斗将N次，本轮没有独立已验证消费者或字段映射。文本、名称或同号不能单独证明第三项与37的关系。"
-      ],
-      "needed": [
-        "取得该第三项的独立调用/条件、装备或个人selector、N真实来源和当前精确样本字节证据后，另行建立绑定关系。",
-        "当前不将第三项归为37已证实组合，也不推断必属脚本；剧本专属与套装按既定范围处理。"
-      ],
-      "sourceRefs": [
-        "src.dm.final-three-base-acceptance-20261027",
-        "src.dm.axe37-consumer-20261027"
-      ]
-    },
-    {
-      "id": "research.66.f36.context-field-semantics",
-      "title": "F36 三类战斗上下文偏移和生命周期动态复核",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "static-base-only",
-      "known": [
-        "0x004927F0、0x00497AF8、0x00497750 在 F36 中有直接代码引用",
-        "旧教程把 0x004927F0+0x60C/0x610 描述为挨打动作横纵位移，但该字段语义未在 F36 实机闭环",
-        "静态报告 runtime_verified=false，不能用基址引用代替字段行为证据"
-      ],
-      "needed": [
-        "按物理攻击、策略、道具、失败、反击和多目标场景采集断点前后值",
-        "确认数组容量、字段宽度、清零时机和嵌套攻击生命周期",
-        "为每个可写字段补齐运行时证据和回滚约束"
-      ],
-      "sourceRefs": [
-        "src.ccz.f36.static-report",
-        "src.forum.godtype.194034"
-      ]
-    },
-    {
-      "id": "research.66.f36.conversion-return-contracts",
-      "title": "F36 记录指针转换函数的业务参数和返回寄存器",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "static-candidate",
-      "known": [
-        "0x00477ADC 会遍历单位、调用 0x00482715 取记录首字低 12 位，并存在 AL=0xFF 路径",
-        "0x004796DC 预压入 0xFFFF，遍历单位并调用 0x0045F670 后比较输入值",
-        "静态反编译没有形成足够稳定的最终寄存器返回和业务命名"
-      ],
-      "needed": [
-        "用已知在场和不在场 Data/人物记录分别命中两个入口",
-        "记录 ECX、EAX、AL、栈清理和调用者后续使用的真实契约",
-        "确认 AL=0xFF 与 EAX=0xFFFF 是否分别为当前版本稳定哨兵"
-      ],
-      "sourceRefs": [
-        "src.ccz.f36.static-report",
-        "src.forum.godtype.194034"
-      ]
-    },
-    {
-      "id": "research.66.f36.damage-display-candidate",
-      "title": "F36 伤害数字显示候选调用链",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "forum-counterexample",
-      "known": [
-        "论坛第 3 页给出 0x0044FB16、0x0044FB66 两段候选代码",
-        "原作者明确表示两段代码对伤害显示貌似没有作用",
-        "本轮没有启动游戏或复现该行为"
-      ],
-      "needed": [
-        "在 F36 测试副本中对普通伤害、策略伤害、治疗和无效行动分别断点",
-        "区分数值计算、显示队列和动画播放三个调用阶段",
-        "只有完成正负样本闭环后才建立函数或 Hook 实体"
-      ],
-      "sourceRefs": [
-        "src.forum.godtype.194034",
-        "src.ccz.f36.exe"
-      ]
-    },
-    {
-      "id": "research.66.shanzai6929.business-and-runtime",
-      "title": "6929/6562静态候选的业务命名、接口安装与动态闭环",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "source-reviewed",
-      "known": [
-        "十批P0静态摘要、四个小ABI和独立模块身份已进入candidate实体。",
-        "原本P0目录统计111与85+14不一致，不能据该导航统计认证审阅数量。"
-      ],
-      "needed": [
-        "重新发布绑定模块SHA的原始字节与完整ABI",
-        "观察DLL加载及WriteProcessMemory成功、接口真实调用",
-        "完成资源字段名称、模式语义、目标容量和实机触发矩阵"
-      ],
-      "sourceRefs": [
-        "src.local-review.77cd13b616d14c1b",
-        "src.local-review.d7dfb5239851df8d",
-        "src.local-review.a37c00c8fdede7c6"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "research.66.xiaoan-derived-targets",
-      "title": "固化小暗 6.6 sleep/deadline/pump/phaseTable 的样本地址",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "semantic-locator-available",
-      "known": [
-        "定位规则已进入 locator 条目"
-      ],
-      "needed": [
-        "在 SHA 25D4... 样本导出解析值",
-        "记录 CALL 目标和绝对操作数"
-      ],
-      "sourceRefs": [
-        "src.xiaoan.layout"
-      ]
-    },
-    {
-      "id": "research.legacy-doc.0369ff61d239b214",
-      "title": "复核旧条目：13.1 旧剧本编辑器源码对照",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-剧本与战场/旧剧本编辑器源码对照.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.043e32a3f97c5cc4",
-      "title": "复核旧条目：能力档位与显示补丁",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/能力档位与显示补丁.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.0910972e1d209697",
-      "title": "复核旧条目：CMF 派生功能矩阵",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/06-工具与验证/CMF派生功能矩阵.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.0a5a111db2b33a5c",
-      "title": "复核旧条目：特效值机制详解",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效值机制.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.0b14445b5f56a560",
-      "title": "复核旧条目：曹操传战斗计算公式解析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/战斗公式.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.0c13c8756035f05a",
-      "title": "复核旧条目：03 人物形象 / R/S / B形象指定器",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/人物形象-RS-形象指定器.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.0d24382f2ff1ba6e",
-      "title": "复核旧条目：14 地图制作",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/地图制作.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.0de9c874aecd0067",
-      "title": "复核旧条目：复刻版6.6山贼 P0-015 资源加成与效果类别补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/02-数据结构/复刻版6.6山贼P0-015资源加成与效果类别补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.1348d969c34e801e",
-      "title": "复核旧条目：二次行动机制详解",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/二次行动.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.1f9a35269dc95008",
-      "title": "复核旧条目：真实复合特效机制",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/真实复合特效机制.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.2109723f5b9ee058",
-      "title": "复核旧条目：复刻版6.6山贼函数静态目录",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/04-函数速查/复刻版6.6山贼函数静态目录.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.21d904b5ddaeaa0b",
-      "title": "复核旧条目：复刻版6.6山贼 P0-008 EXE 接口消费者补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/01-核心引擎/复刻版6.6山贼P0-008接口消费者补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.2352a7eb5bf754e1",
-      "title": "复核旧条目：复刻版6.6山贼 P0-012 资源同步与结算补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/复刻版6.6山贼P0-012资源同步与结算补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.267be2ce940415f0",
-      "title": "复核旧条目：物理攻击战斗数据结构 (4927F0)",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/02-数据结构/战斗数据结构.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.2bdb27010c494e48",
-      "title": "复核旧条目：特效号定位与安全读写：原生表",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/特效号定位与安全读写-原生表.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.2c0f185116489b45",
-      "title": "复核旧条目：6.5pl 已确认能力",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5pl/01-已确认能力/README.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.38bd33d86f1c6086",
-      "title": "复核旧条目：功勋模式与五维功勋",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/功勋模式与五维功勋.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.3b145fe5f55ecb1c",
-      "title": "复核旧条目：09 图标资源",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/动态链接库图标资源.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.3c76c1b050d6f2aa",
-      "title": "复核旧条目：剧本编辑器 v0.24 静态对照",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-剧本与战场/剧本编辑器v0.24静态对照.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.3da598dfd7f23c16",
-      "title": "复核旧条目：引导攻击机制详解",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/引导攻击.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.420686834b029be9",
-      "title": "复核旧条目：地址语义与 Hook 契约",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/地址语义与Hook契约.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.42463b294f25b54e",
-      "title": "复核旧条目：6.6x功勋吃果双开",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/6.6x功勋吃果双开.txt",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.4295523f933f5aab",
-      "title": "复核旧条目：复刻版6.6山贼 P0-010 行动数值与战场结果补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/复刻版6.6山贼P0-010行动数值与战场结果补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.485db9ccc8aeeb3d",
-      "title": "复核旧条目：Star6.6 引擎 CMF 人工地址清单",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/06-工具与验证/Star6.6引擎CMF人工地址清单.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.4869314ede0dff80",
-      "title": "复核旧条目：Star6.5 引擎 CMF 人工地址清单",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/06-工具与验证/Star6.5引擎CMF人工地址清单.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.4ec17c2e547388f5",
-      "title": "复核旧条目：特效后缀位置与读写方案",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效后缀位置与读写方案.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.54a5a66c0c5dcc27",
-      "title": "复核旧条目：复刻版6.6山贼状态与更新记录核对",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/复刻版6.6山贼状态与更新记录核对.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.54c98811629885af",
-      "title": "复核旧条目：本地 Agent 特效草案安全字段",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/06-工具与验证/本地Agent特效草案安全字段.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.582ed407a1a89ad4",
-      "title": "复核旧条目：复刻版6.6山贼 P0-011 战斗扣减与字段上限补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/复刻版6.6山贼P0-011战斗扣减与字段上限补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.5948e56b81d0fa4a",
-      "title": "复核旧条目：6.5pl 工具与补丁",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5pl/03-工具与补丁/README.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.5b165d5871cf6b92",
-      "title": "复核旧条目：复刻版6.6山贼 P0-013 资源继承与多目标结算补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/复刻版6.6山贼P0-013资源继承与多目标结算补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.5b45c1f5ab1f5a91",
-      "title": "复核旧条目：已注入特技扫描与自然语言语义",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/已注入特技扫描与自然语言语义.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.5b502be6c8628985",
-      "title": "复核旧条目：纯净基底清洗",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/纯净基底清洗.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.5cf4d600248de46f",
-      "title": "复核旧条目：代码空洞与安全补丁方案",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/代码空洞与安全补丁.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.61d6b0669aff34ac",
-      "title": "复核旧条目：13 剧本与战场制作",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-剧本与战场/剧本与战场制作.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.64d929211f5a4c76",
-      "title": "复核旧条目：剧本设计语义命令映射表",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-剧本与战场/剧本设计语义命令映射表.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.659162e5cdacfb2c",
-      "title": "复核旧条目：6.6 信奈与烈焰加速兼容差异",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/06-工具与验证/6.6信奈与烈焰加速兼容差异.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.6aaca34a1c255907",
-      "title": "复核旧条目：连击/战斗判定机制分析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/连击.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.6b4decd150a0aaac",
-      "title": "复核旧条目：特效号定位与安全读写：指令参数",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/特效号定位与安全读写-指令参数.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.6dc20306b56ea89b",
-      "title": "复核旧条目：12 地形编辑",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/地形编辑.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.7503f6281cd456de",
-      "title": "复核旧条目：复刻版6.6山贼 P0-007 初始化、存档与接口槽补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/01-核心引擎/复刻版6.6山贼P0-007初始化与存档补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.78611a26134f9967",
-      "title": "复核旧条目：特效扫描九概念证据台账",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效扫描九概念证据台账.json",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.799d9a12c3672074",
-      "title": "复核旧条目：特效号定位与安全读写：验证流程",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/特效号定位与安全读写-验证流程.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.7a1ac1df511ba5a6",
-      "title": "复核旧条目：特效扫描九概念统一词典",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效扫描九概念统一词典.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.7ff3366a7c8a3485",
-      "title": "复核旧条目：特效路径常量扫描与旧工具合并",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效路径常量扫描与旧工具合并.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.8d0e7f9f95bf1347",
-      "title": "复核旧条目：复刻版6.6山贼 P0-016 类别映射与字段写入补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/02-数据结构/复刻版6.6山贼P0-016类别映射与字段写入补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.905ef34c747351f3",
-      "title": "复核旧条目：10 角色设定",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/角色设定.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.90a004996a2f064c",
-      "title": "复核旧条目：6.5pl 兼容与差异",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5pl/02-兼容与差异/README.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.92096a4ee9d45eeb",
-      "title": "复核旧条目：曹操传引擎逆向工程深入分析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/引擎深入分析.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.9217072bfd2feff8",
-      "title": "复核旧条目：随机状态攻击 (随机状态攻击) 机制分析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/随机状态攻击.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.a01bf20ceacf9494",
-      "title": "复核旧条目：曹操传引擎逆向工程入门指南",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-教程指南/入门指南.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.a35109d36e76828d",
-      "title": "复核旧条目：复刻版6.6山贼运行时数据结构",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/02-数据结构/复刻版6.6山贼运行时数据结构.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.a50820038afed7ea",
-      "title": "复核旧条目：特效扫描九概念调查记录",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效扫描九概念调查记录.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.a6cecf6f5cd999e1",
-      "title": "复核旧条目：枪骑兵 R/S 样本学习与人工审阅",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/枪骑兵R-S样本学习与人工审阅.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.aab3bd5ac6c4d4cc",
-      "title": "复核旧条目：策略附带随机异常状态 — 注入补丁解析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/策略附带随机状态.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.b30a1f0bcf4712d4",
-      "title": "复核旧条目：暴击（必杀）机制分析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/暴击.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.b36f7c03ee5132c7",
-      "title": "复核旧条目：特效确认台账",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/特效确认台账.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.b4fcc0c9c8041dea",
-      "title": "复核旧条目：格式编码与路径规范",
-      "versions": [
-        "shared"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "00-共性知识/04-格式编码与路径规范.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.b6992c2e377aaf26",
-      "title": "复核旧条目：CheatMaker CMF 证据索引",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/06-工具与验证/CheatMaker-CMF证据索引.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.b6bb0914a9d8187f",
-      "title": "复核旧条目：11 兵种设定",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/兵种设定.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.b7d8c46197eb960d",
-      "title": "复核旧条目：复刻版6.6山贼 P0-009 行动与 GetAttack 接口补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/01-核心引擎/复刻版6.6山贼P0-009行动与GetAttack接口补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.bab9d875c378ee20",
-      "title": "复核旧条目：6.5pl 来源索引",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5pl/91-来源索引/README.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.be515c6d5c52a834",
-      "title": "复核旧条目：曹操传地图坐标规律",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/曹操传坐标规律.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.c14ff91a25ac0e4c",
-      "title": "复核旧条目：旧版工具引擎号合并行为对照",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/旧版工具引擎号合并行为对照.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.c1e80728dcc3be34",
-      "title": "复核旧条目：角色台词、扩展数据与辅助分组修复记录",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/角色与扩展数据修复记录.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.c79df5fb3382b4e2",
-      "title": "复核旧条目：复刻版6.6山贼特效与扩展接口",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/01-核心引擎/复刻版6.6山贼特效与扩展接口.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.cd6154e69082be5f",
-      "title": "复核旧条目：6.5pl 待验证",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5pl/90-待验证/README.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.cd86af1616506ec6",
-      "title": "复核旧条目：6.6修改装备自动升级后价格",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/03-机制与特效/6.6修改装备自动升级后价格.txt",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.ce7ef38d6d06d357",
-      "title": "复核旧条目：盛气凌人（暴击触发全属性下降）机制分析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/盛气凌人.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.d96218488d827913",
-      "title": "复核旧条目：21 Tr.e5 与 R 插图",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-剧本与战场/Tr-e5-R插图.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.d9edba967da89e99",
-      "title": "复核旧条目：19 全剧本指令详解 2023 归纳",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/05-剧本与战场/全剧本指令详解2023归纳.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.dc8db384723665ec",
-      "title": "复核旧条目：复刻版6.6山贼 P0-014 资源计算与效果事件补证",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.6/02-数据结构/复刻版6.6山贼P0-014资源计算与效果事件补证.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.dc9607b33ac00703",
-      "title": "复核旧条目：引擎工作索引",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/引擎工作索引.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.e693ecdfcfeb280f",
-      "title": "复核旧条目：攻击附带属性下降效果分析",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/03-机制与特效/攻击附带属性下降.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.e703fcffd98686a3",
-      "title": "复核旧条目：特效号定位与安全读写：命名空间",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/01-核心引擎/特效号定位与安全读写-命名空间.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.f62325b50b590031",
-      "title": "复核旧条目：6.5pl",
-      "versions": [
-        "6.5pl"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5pl/README.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.legacy-doc.fe31cd68d221ccd9",
-      "title": "复核旧条目：策略动画 / Meff 与 Mcall",
-      "versions": [
-        "6.5"
-      ],
-      "status": "open",
-      "evidence": "legacy-document-only",
-      "legacyPath": "6.5/04-数据表与资源/策略动画-Meff-Mcall.md",
-      "known": [
-        "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
-      ],
-      "needed": [
-        "从对应一方源码或样本重新提取",
-        "绑定版本画像和样本",
-        "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.old-kb-unported-claims",
-      "title": "复核旧知识库中未由三套一方源码证明的技术结论",
-      "versions": [
-        "6.5",
-        "6.5pl",
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "legacy-documents-only",
-      "known": [
-        "逐项处置见 sources/cleanup-report.json"
-      ],
-      "needed": [
-        "为每条地址绑定样本",
-        "补齐结构/ABI/原字节",
-        "去除开发记录和二手转述"
-      ],
-      "sourceRefs": []
-    },
-    {
-      "id": "research.shared.consumable-effect-consumers",
-      "title": "消耗品 0x1A–0x3D 分发表、参数消费与效果闭环",
-      "versions": [
-        "6.5",
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "labels-and-sample-bytes-without-per-effect-runtime",
-      "known": [
-        "独立目录覆盖36个编号；用户标签、编辑器源码与样本原始字节已分别登记。",
-        "6.5 Star.e5 的25个消耗品样本可核对实际特效号及+0x15/+0x16参数原值，但样本名称不能独立证明执行行为。",
-        "原请求重复写0x28；目录采用0x28恢复SP，0x2B MP上升为仙酒样本支持的推定。"
-      ],
-      "needed": [
-        "对精确SHA的6.5/6.6目标EXE分别定位消耗品分发表，登记每个编号的入口、调用契约及参数宽度、单位和上下限。",
-        "用正负样本验证0x28恢复SP与0x2B MP上升，记录前后状态及副作用，不能仅凭目录名称消解冲突。",
-        "区分0x2C–0x30和0x35–0x39的数字显示策略与真实行为；补齐0x31–0x34及0x3A–0x3D的目标、技能/策略ID和材料消费规则。",
-        "逐编号完成静态消费者或运行时闭环后更新既有目录证据，不能把整个候选目录一次性升级为运行时事实。"
-      ],
-      "sourceRefs": [
-        "src.items.consumable-catalog",
-        "src.items.user-confirmation",
-        "src.items.byte-evidence"
-      ]
-    },
-    {
-      "id": "research.shared.e5s-appearance-runtime-acceptance",
-      "title": "R/S存档同步后的人工读档与未知尾部兼容",
-      "versions": [
-        "6.4",
-        "6.5",
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "source-reviewed",
-      "known": [
-        "离线同步按变化人物、存档组、索引与统计SHA处理。"
-      ],
-      "needed": [
-        "在各精确画像中完成人工读档观察",
-        "证明未知扩容和旧尾部应跳过而非截断修复",
-        "多编辑器或外部改写冲突不被覆盖"
-      ],
-      "sourceRefs": [
-        "src.local-review.b69907b927fb7718"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "research.shared.eex-header-fields",
-      "title": "解析 EEX 头部与目录字段",
-      "versions": [
-        "6.5",
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "probe-only",
-      "known": [
-        "offset 0x00 为 45 45 58 00（EEX\\0）",
-        "现有读取器曾探测 0x04、0x0A、0x0E、0x12、0x16、0x1A"
-      ],
-      "needed": [
-        "为各字段建立多样本取值与实际目录的对应关系",
-        "确认字节序、计数语义、目录起点和记录宽度",
-        "在写回前补齐边界、长度和损坏样本测试"
-      ],
-      "sourceRefs": [
-        "src.ccz.eex-reader"
-      ]
-    },
-    {
-      "id": "research.shared.effect-suffix-and-legacy-policy",
-      "title": "原生后缀消费者与旧直写策略的证据边界",
-      "versions": [
-        "6.5",
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "source-reviewed",
-      "known": [
-        "后缀项目目录为显示元数据；未证明独立原生后缀槽。",
-        "旧文档DirectUnrestricted不等于知识库canonical或自动写回权限。"
-      ],
-      "needed": [
-        "精确样本下原生显示函数/名称池引用和槽位结构",
-        "旧九概念稿与新类别值语义/聚合器ABI逐项交叉校正"
-      ],
-      "sourceRefs": [
-        "src.local-review.6a87ddb5f3a41178"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "research.shared.hybrid-raw-item-icon-geometry",
-      "title": "厚黑6.6混合资源 RAW Item.e5 几何与消费者",
-      "versions": [
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "sample-structure-only",
-      "known": [
-        "精确SHA样本A99DDD69的PE固定版本FilePrivatePart=6，尽管本地化文本为1,0,0,1，资源仍可使用Itemicon.dll。",
-        "E5/Item.e5具有126条RAW载荷，106条1024字节、20条1026字节；缺少标准图头，不应从总字节数或偶数条目推出63对图标。",
-        "当前已验证Itemicon.dll可读取171对16/32图片，作为资源选择回退；未知RAW原件保留。"
-      ],
-      "needed": [
-        "追踪对应EXE实际打开RAW Item的消费者、宽高、附加2字节含义、配对和透明规则。",
-        "绑定原始容器/样本SHA并提供逐项像素或游戏预览闭环，在此之前不开放该RAW图标读写或自动迁移转换。"
-      ],
-      "sourceRefs": [
-        "src.data-manager.hybrid-icon-evidence",
-        "src.data-manager.image-profile",
-        "src.data-manager.image-codec-tests"
-      ]
-    },
-    {
-      "id": "research.shared.strategy-animation-secondary-composition",
-      "title": "Meff/Mcall 辅助图层、混合与游戏播放时序",
-      "versions": [
-        "6.5",
-        "6.6"
-      ],
-      "status": "open",
-      "evidence": "source-reviewed-partial",
-      "known": [
-        "20字节记录区、主平面索引、RAW8/嵌入BMP边界和附加palette可由源码/多样本识别。",
-        "部分播放记录+4参数非零时消费者读取次平面；record+3参与百分比透明混合调用链。两者不能简化为普通overlay；编辑器按已确认的位置/透明度预览，原场景背景和特殊辅助遮罩保留。",
-        "Weather的216×50四帧循环已有精确样本静态消费者证据，但完整游戏调用间隔/混合行为尚未运行时追踪。",
-        "6.5消费者将header+4除50得到tick；编辑器可观察的毫秒预览间隔不代表完整游戏线程调度。"
-      ],
-      "needed": [
-        "为不同Meff/Mcall样本绑定EXE消费者与记录+2、+4、+8..+19的坐标/透明/混合参数语义。",
-        "在隔离游戏运行中逐帧对比主/辅助平面、palette切换、循环/声音与时钟；不能用编辑器能解码代替游戏实际合成验收。",
-        "发现未知计数布局时保留原始载荷并以诊断降级，未确认前不开放辅助层参数写入。"
-      ],
-      "sourceRefs": [
-        "src.data-manager.image-animation",
-        "src.data-manager.image-weather-evidence",
-        "src.data-manager.image-animation-consumer-evidence",
-        "src.data-manager.image-animation-mixer-evidence",
-        "src.data-manager.image-animation-thread-evidence",
-        "src.data-manager.image-pixel-mix-evidence",
-        "src.data-manager.image-color-mix-evidence"
-      ]
-    }
-  ]
+    "schemaVersion":  1,
+    "entityType":  "research-gap",
+    "profile":  null,
+    "entries":  [
+                    {
+                        "id":  "research.66.xinnai12.strategy-effect-open-questions.8ba1",
+                        "title":  "信奈 12 关版策略特效链的运行时待确认点",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "profile":  "profile.ccz66.xinnai12.local.8ba1",
+                        "status":  "open",
+                        "evidence":  "static-verified-partial",
+                        "known":  [
+                                      "0x42518F 双态入口、0x4101D9/0x41301E 两条查询路径、0x413009/0x40BF2F 四种合并模式已静态闭环",
+                                      "0x50E000 的同尺寸装备分配表在文件内全 0；写入点为 0x411C4A（0x47D8DF 函数指针表第 10 项，调度器 0x47D89E 在 0x47D8C8 用 call [eax*4+0x47D8DF] 间接调用），0x411CB5..0x411CD3 以 0x50E000+id*16 写 4 字节组",
+                                      "0x43C01D 的 [ebp+0xc] 已确认是目标人物记录：[ebp+8]=目标战场单位，0x40658F 把目标单位转成人物记录后作为 arg2；ECX 才是施法者",
+                                      "0x43B680 的 ECX 歧义已排除：该调用点在 0x43B617 子函数内，入口把 ECX（攻方单位）保存到 [ebp-8]，查询对象正确；0x43B730 内的 [ebp-8] 才是策略类型",
+                                      "装备槽语义已由 0x4065F0/0x4032DF 的调用点确认：+0x2E+3i = 装备 ID，+0x2F+3i = 等级，+0x30+3i = 经验；0x407AED 对槽 0/1 把等级作为 0x4200F5 的 EDX 参数、对槽 2 用装备 ID",
+                                      "0x43C7CB 的函数体是 (arg+0xEA,0,1,0) 降能力标记查询；E8 调用点与 4 字节地址指针表扫描均为 0 命中，倾向为未被引用的候选代码",
+                                      "0x4130F8 只被 0x41307D 调用，是 3 字节记录/调色板扫描，不属于策略特效查询链"
+                                  ],
+                        "needed":  [
+                                       "确认 0x47D8DF 跳表第 10 项对应的脚本/命令索引与触发条件（属于运行时脚本语义，不是静态代码缺口）"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.ccz66.xinnai12.ekd5.8ba1"
+                                       ]
+                    },
+                    {
+                        "id":  "research.65.physical-recovery-hook-contract",
+                        "title":  "补齐 0x00418335 物理回复 Hook 的完整桩契约",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "address-known",
+                        "known":  [
+                                      "入口 0x00418335",
+                                      "旧主体 0x004528FC..0x004529A6"
+                                  ],
+                        "needed":  [
+                                       "完整旧字节",
+                                       "覆盖指令边界",
+                                       "寄存器/flags/栈保存",
+                                       "回跳点",
+                                       "桩重定位"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.ccz.runtime-registry"
+                                       ]
+                    },
+                    {
+                        "id":  "research.65.strategy-fields",
+                        "title":  "补齐策略运行时 68 行边界与未验证 UI 选项",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "static-verified-partial",
+                        "known":  [
+                                      "文件表 Data.e5+0xB204 共 144 行×0x61，运行时 0x4A3E77 只初始化 0x44=68 行",
+                                      "0x484002 = 0x4A3E77 + id*0x61，无上界检查",
+                                      "0x40D73C 加载循环重排字段：文件 +0x0B..+0x0F → 运行时 +0x0F/+0x0B/+0x0C/+0x0D/+0x0E",
+                                      "文件 +0x0F 是 MP，运行时 +0x0E 是 MP；KB fn.65.strategy-mp-cost 结论正确",
+                                      "文件 +0x0B 类型、+0x0C 对象、+0x0D 范围、+0x0E 穿透、+0x10 图标、+0x11..+0x60 学习等级"
+                                  ],
+                        "needed":  [
+                                       "确认 ID\u003e=68 是否会被脚本或其他非 0x484002 路径读取",
+                                       "确认“施展对象”5/6 是否在未覆盖的版本/分支中使用",
+                                       "确认 6.6 的 0xA2CE0 bit1 语义",
+                                       "确认穿透范围位掩码 7 与组合位的界面显示约定"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.ccz65.3890.ekd5",
+                                           "src.research.strategy-attribute-verification-20261111"
+                                       ]
+                    },
+                    {
+                        "id":  "research.65pl.engine-profile",
+                        "title":  "建立 6.5pl 独立引擎画像",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "sample-not-reviewed",
+                        "known":  [
+                                      "本地存在 6.5pl 作品样本，但不在本轮三套源码的已验证画像中"
+                                  ],
+                        "needed":  [
+                                       "样本 SHA256",
+                                       "PE/版本资源",
+                                       "核心函数语义签名",
+                                       "表基址/步长",
+                                       "与 6.5 差异"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.66.autosave-battle-statistics-runtime",
+                        "title":  "6.6自动档与战斗统计在游戏内的最终结果验收",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "source-reviewed",
+                        "known":  [
+                                      "源文档有离线模型与动态定位设计；回复统计改为我方目标最终HP增加量，追加攻击在实际结果段去重。",
+                                      "本轮不把未绑定完整EXE SHA的回归地址装入通用6.6函数事实。"
+                                  ],
+                        "needed":  [
+                                       "明确每个被测EXE/补丁模块SHA和原字节",
+                                       "完成自疗/过量/多目标/暴击/取消预览/读档重置的画面内存对照",
+                                       "注入只读/空间不足/保存中断/索引损坏并保持原生档可用"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.local-review.251bf877d0de22c3"
+                                       ],
+                        "priority":  "P1"
+                    },
+                    {
+                        "id":  "research.66.f20c.axe16-duel-third-consumer",
+                        "title":  "F20C无敌大斧第三项斗将N次的独立消费者待证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "consumer-unverified",
+                        "known":  [
+                                      "精确F20C样本物品16装备selector37、原始N50。HP原生路径与个人效果2拥有模式恢复独立引用37已经静态确认。",
+                                      "用户提到的第三项斗将N次，本轮没有独立已验证消费者或字段映射。文本、名称或同号不能单独证明第三项与37的关系。"
+                                  ],
+                        "needed":  [
+                                       "取得该第三项的独立调用/条件、装备或个人selector、N真实来源和当前精确样本字节证据后，另行建立绑定关系。",
+                                       "当前不将第三项归为37已证实组合，也不推断必属脚本；剧本专属与套装按既定范围处理。"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.dm.final-three-base-acceptance-20261027",
+                                           "src.dm.axe37-consumer-20261027"
+                                       ]
+                    },
+                    {
+                        "id":  "research.66.f36.context-field-semantics",
+                        "title":  "F36 三类战斗上下文偏移和生命周期动态复核",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "static-base-only",
+                        "known":  [
+                                      "0x004927F0、0x00497AF8、0x00497750 在 F36 中有直接代码引用",
+                                      "旧教程把 0x004927F0+0x60C/0x610 描述为挨打动作横纵位移，但该字段语义未在 F36 实机闭环",
+                                      "静态报告 runtime_verified=false，不能用基址引用代替字段行为证据"
+                                  ],
+                        "needed":  [
+                                       "按物理攻击、策略、道具、失败、反击和多目标场景采集断点前后值",
+                                       "确认数组容量、字段宽度、清零时机和嵌套攻击生命周期",
+                                       "为每个可写字段补齐运行时证据和回滚约束"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.ccz.f36.static-report",
+                                           "src.forum.godtype.194034"
+                                       ]
+                    },
+                    {
+                        "id":  "research.66.f36.conversion-return-contracts",
+                        "title":  "F36 记录指针转换函数的业务参数和返回寄存器",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "static-candidate",
+                        "known":  [
+                                      "0x00477ADC 会遍历单位、调用 0x00482715 取记录首字低 12 位，并存在 AL=0xFF 路径",
+                                      "0x004796DC 预压入 0xFFFF，遍历单位并调用 0x0045F670 后比较输入值",
+                                      "静态反编译没有形成足够稳定的最终寄存器返回和业务命名"
+                                  ],
+                        "needed":  [
+                                       "用已知在场和不在场 Data/人物记录分别命中两个入口",
+                                       "记录 ECX、EAX、AL、栈清理和调用者后续使用的真实契约",
+                                       "确认 AL=0xFF 与 EAX=0xFFFF 是否分别为当前版本稳定哨兵"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.ccz.f36.static-report",
+                                           "src.forum.godtype.194034"
+                                       ]
+                    },
+                    {
+                        "id":  "research.66.f36.damage-display-candidate",
+                        "title":  "F36 伤害数字显示候选调用链",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "forum-counterexample",
+                        "known":  [
+                                      "论坛第 3 页给出 0x0044FB16、0x0044FB66 两段候选代码",
+                                      "原作者明确表示两段代码对伤害显示貌似没有作用",
+                                      "本轮没有启动游戏或复现该行为"
+                                  ],
+                        "needed":  [
+                                       "在 F36 测试副本中对普通伤害、策略伤害、治疗和无效行动分别断点",
+                                       "区分数值计算、显示队列和动画播放三个调用阶段",
+                                       "只有完成正负样本闭环后才建立函数或 Hook 实体"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.forum.godtype.194034",
+                                           "src.ccz.f36.exe"
+                                       ]
+                    },
+                    {
+                        "id":  "research.66.shanzai6929.business-and-runtime",
+                        "title":  "6929/6562静态候选的业务命名、接口安装与动态闭环",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "source-reviewed",
+                        "known":  [
+                                      "十批P0静态摘要、四个小ABI和独立模块身份已进入candidate实体。",
+                                      "原本P0目录统计111与85+14不一致，不能据该导航统计认证审阅数量。"
+                                  ],
+                        "needed":  [
+                                       "重新发布绑定模块SHA的原始字节与完整ABI",
+                                       "观察DLL加载及WriteProcessMemory成功、接口真实调用",
+                                       "完成资源字段名称、模式语义、目标容量和实机触发矩阵"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.local-review.77cd13b616d14c1b",
+                                           "src.local-review.d7dfb5239851df8d",
+                                           "src.local-review.a37c00c8fdede7c6"
+                                       ],
+                        "priority":  "P1"
+                    },
+                    {
+                        "id":  "research.66.xiaoan-derived-targets",
+                        "title":  "固化小暗 6.6 sleep/deadline/pump/phaseTable 的样本地址",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "semantic-locator-available",
+                        "known":  [
+                                      "定位规则已进入 locator 条目"
+                                  ],
+                        "needed":  [
+                                       "在 SHA 25D4... 样本导出解析值",
+                                       "记录 CALL 目标和绝对操作数"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.xiaoan.layout"
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0369ff61d239b214",
+                        "title":  "复核旧条目：13.1 旧剧本编辑器源码对照",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-剧本与战场/旧剧本编辑器源码对照.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.043e32a3f97c5cc4",
+                        "title":  "复核旧条目：能力档位与显示补丁",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/能力档位与显示补丁.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0910972e1d209697",
+                        "title":  "复核旧条目：CMF 派生功能矩阵",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/06-工具与验证/CMF派生功能矩阵.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0a5a111db2b33a5c",
+                        "title":  "复核旧条目：特效值机制详解",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效值机制.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0b14445b5f56a560",
+                        "title":  "复核旧条目：曹操传战斗计算公式解析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/战斗公式.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0c13c8756035f05a",
+                        "title":  "复核旧条目：03 人物形象 / R/S / B形象指定器",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/人物形象-RS-形象指定器.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0d24382f2ff1ba6e",
+                        "title":  "复核旧条目：14 地图制作",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/地图制作.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.0de9c874aecd0067",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-015 资源加成与效果类别补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/02-数据结构/复刻版6.6山贼P0-015资源加成与效果类别补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.1348d969c34e801e",
+                        "title":  "复核旧条目：二次行动机制详解",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/二次行动.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.1f9a35269dc95008",
+                        "title":  "复核旧条目：真实复合特效机制",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/真实复合特效机制.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.2109723f5b9ee058",
+                        "title":  "复核旧条目：复刻版6.6山贼函数静态目录",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/04-函数速查/复刻版6.6山贼函数静态目录.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.21d904b5ddaeaa0b",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-008 EXE 接口消费者补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/01-核心引擎/复刻版6.6山贼P0-008接口消费者补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.2352a7eb5bf754e1",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-012 资源同步与结算补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/复刻版6.6山贼P0-012资源同步与结算补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.267be2ce940415f0",
+                        "title":  "复核旧条目：物理攻击战斗数据结构 (4927F0)",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/02-数据结构/战斗数据结构.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.2bdb27010c494e48",
+                        "title":  "复核旧条目：特效号定位与安全读写：原生表",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/特效号定位与安全读写-原生表.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.2c0f185116489b45",
+                        "title":  "复核旧条目：6.5pl 已确认能力",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5pl/01-已确认能力/README.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.38bd33d86f1c6086",
+                        "title":  "复核旧条目：功勋模式与五维功勋",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/功勋模式与五维功勋.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.3b145fe5f55ecb1c",
+                        "title":  "复核旧条目：09 图标资源",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/动态链接库图标资源.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.3c76c1b050d6f2aa",
+                        "title":  "复核旧条目：剧本编辑器 v0.24 静态对照",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-剧本与战场/剧本编辑器v0.24静态对照.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.3da598dfd7f23c16",
+                        "title":  "复核旧条目：引导攻击机制详解",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/引导攻击.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.420686834b029be9",
+                        "title":  "复核旧条目：地址语义与 Hook 契约",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/地址语义与Hook契约.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.42463b294f25b54e",
+                        "title":  "复核旧条目：6.6x功勋吃果双开",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/6.6x功勋吃果双开.txt",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.4295523f933f5aab",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-010 行动数值与战场结果补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/复刻版6.6山贼P0-010行动数值与战场结果补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.485db9ccc8aeeb3d",
+                        "title":  "复核旧条目：Star6.6 引擎 CMF 人工地址清单",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/06-工具与验证/Star6.6引擎CMF人工地址清单.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.4869314ede0dff80",
+                        "title":  "复核旧条目：Star6.5 引擎 CMF 人工地址清单",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/06-工具与验证/Star6.5引擎CMF人工地址清单.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.4ec17c2e547388f5",
+                        "title":  "复核旧条目：特效后缀位置与读写方案",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效后缀位置与读写方案.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.54a5a66c0c5dcc27",
+                        "title":  "复核旧条目：复刻版6.6山贼状态与更新记录核对",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/复刻版6.6山贼状态与更新记录核对.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.54c98811629885af",
+                        "title":  "复核旧条目：本地 Agent 特效草案安全字段",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/06-工具与验证/本地Agent特效草案安全字段.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.582ed407a1a89ad4",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-011 战斗扣减与字段上限补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/复刻版6.6山贼P0-011战斗扣减与字段上限补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.5948e56b81d0fa4a",
+                        "title":  "复核旧条目：6.5pl 工具与补丁",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5pl/03-工具与补丁/README.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.5b165d5871cf6b92",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-013 资源继承与多目标结算补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/复刻版6.6山贼P0-013资源继承与多目标结算补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.5b45c1f5ab1f5a91",
+                        "title":  "复核旧条目：已注入特技扫描与自然语言语义",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/已注入特技扫描与自然语言语义.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.5b502be6c8628985",
+                        "title":  "复核旧条目：纯净基底清洗",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/纯净基底清洗.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.5cf4d600248de46f",
+                        "title":  "复核旧条目：代码空洞与安全补丁方案",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/代码空洞与安全补丁.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.61d6b0669aff34ac",
+                        "title":  "复核旧条目：13 剧本与战场制作",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-剧本与战场/剧本与战场制作.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.64d929211f5a4c76",
+                        "title":  "复核旧条目：剧本设计语义命令映射表",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-剧本与战场/剧本设计语义命令映射表.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.659162e5cdacfb2c",
+                        "title":  "复核旧条目：6.6 信奈与烈焰加速兼容差异",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/06-工具与验证/6.6信奈与烈焰加速兼容差异.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.6aaca34a1c255907",
+                        "title":  "复核旧条目：连击/战斗判定机制分析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/连击.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.6b4decd150a0aaac",
+                        "title":  "复核旧条目：特效号定位与安全读写：指令参数",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/特效号定位与安全读写-指令参数.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.6dc20306b56ea89b",
+                        "title":  "复核旧条目：12 地形编辑",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/地形编辑.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.7503f6281cd456de",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-007 初始化、存档与接口槽补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/01-核心引擎/复刻版6.6山贼P0-007初始化与存档补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.78611a26134f9967",
+                        "title":  "复核旧条目：特效扫描九概念证据台账",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效扫描九概念证据台账.json",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.799d9a12c3672074",
+                        "title":  "复核旧条目：特效号定位与安全读写：验证流程",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/特效号定位与安全读写-验证流程.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.7a1ac1df511ba5a6",
+                        "title":  "复核旧条目：特效扫描九概念统一词典",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效扫描九概念统一词典.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.7ff3366a7c8a3485",
+                        "title":  "复核旧条目：特效路径常量扫描与旧工具合并",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效路径常量扫描与旧工具合并.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.8d0e7f9f95bf1347",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-016 类别映射与字段写入补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/02-数据结构/复刻版6.6山贼P0-016类别映射与字段写入补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.905ef34c747351f3",
+                        "title":  "复核旧条目：10 角色设定",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/角色设定.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.90a004996a2f064c",
+                        "title":  "复核旧条目：6.5pl 兼容与差异",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5pl/02-兼容与差异/README.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.92096a4ee9d45eeb",
+                        "title":  "复核旧条目：曹操传引擎逆向工程深入分析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/引擎深入分析.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.9217072bfd2feff8",
+                        "title":  "复核旧条目：随机状态攻击 (随机状态攻击) 机制分析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/随机状态攻击.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.a01bf20ceacf9494",
+                        "title":  "复核旧条目：曹操传引擎逆向工程入门指南",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-教程指南/入门指南.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.a35109d36e76828d",
+                        "title":  "复核旧条目：复刻版6.6山贼运行时数据结构",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/02-数据结构/复刻版6.6山贼运行时数据结构.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.a50820038afed7ea",
+                        "title":  "复核旧条目：特效扫描九概念调查记录",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效扫描九概念调查记录.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.a6cecf6f5cd999e1",
+                        "title":  "复核旧条目：枪骑兵 R/S 样本学习与人工审阅",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/枪骑兵R-S样本学习与人工审阅.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.aab3bd5ac6c4d4cc",
+                        "title":  "复核旧条目：策略附带随机异常状态 — 注入补丁解析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/策略附带随机状态.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.b30a1f0bcf4712d4",
+                        "title":  "复核旧条目：暴击（必杀）机制分析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/暴击.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.b36f7c03ee5132c7",
+                        "title":  "复核旧条目：特效确认台账",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/特效确认台账.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.b4fcc0c9c8041dea",
+                        "title":  "复核旧条目：格式编码与路径规范",
+                        "versions":  [
+                                         "shared"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "00-共性知识/04-格式编码与路径规范.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.b6992c2e377aaf26",
+                        "title":  "复核旧条目：CheatMaker CMF 证据索引",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/06-工具与验证/CheatMaker-CMF证据索引.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.b6bb0914a9d8187f",
+                        "title":  "复核旧条目：11 兵种设定",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/兵种设定.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.b7d8c46197eb960d",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-009 行动与 GetAttack 接口补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/01-核心引擎/复刻版6.6山贼P0-009行动与GetAttack接口补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.bab9d875c378ee20",
+                        "title":  "复核旧条目：6.5pl 来源索引",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5pl/91-来源索引/README.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.be515c6d5c52a834",
+                        "title":  "复核旧条目：曹操传地图坐标规律",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/曹操传坐标规律.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.c14ff91a25ac0e4c",
+                        "title":  "复核旧条目：旧版工具引擎号合并行为对照",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/旧版工具引擎号合并行为对照.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.c1e80728dcc3be34",
+                        "title":  "复核旧条目：角色台词、扩展数据与辅助分组修复记录",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/角色与扩展数据修复记录.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.c79df5fb3382b4e2",
+                        "title":  "复核旧条目：复刻版6.6山贼特效与扩展接口",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/01-核心引擎/复刻版6.6山贼特效与扩展接口.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.cd6154e69082be5f",
+                        "title":  "复核旧条目：6.5pl 待验证",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5pl/90-待验证/README.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.cd86af1616506ec6",
+                        "title":  "复核旧条目：6.6修改装备自动升级后价格",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/03-机制与特效/6.6修改装备自动升级后价格.txt",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.ce7ef38d6d06d357",
+                        "title":  "复核旧条目：盛气凌人（暴击触发全属性下降）机制分析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/盛气凌人.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.d96218488d827913",
+                        "title":  "复核旧条目：21 Tr.e5 与 R 插图",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-剧本与战场/Tr-e5-R插图.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.d9edba967da89e99",
+                        "title":  "复核旧条目：19 全剧本指令详解 2023 归纳",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/05-剧本与战场/全剧本指令详解2023归纳.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.dc8db384723665ec",
+                        "title":  "复核旧条目：复刻版6.6山贼 P0-014 资源计算与效果事件补证",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.6/02-数据结构/复刻版6.6山贼P0-014资源计算与效果事件补证.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.dc9607b33ac00703",
+                        "title":  "复核旧条目：引擎工作索引",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/引擎工作索引.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.e693ecdfcfeb280f",
+                        "title":  "复核旧条目：攻击附带属性下降效果分析",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/03-机制与特效/攻击附带属性下降.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.e703fcffd98686a3",
+                        "title":  "复核旧条目：特效号定位与安全读写：命名空间",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/01-核心引擎/特效号定位与安全读写-命名空间.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.f62325b50b590031",
+                        "title":  "复核旧条目：6.5pl",
+                        "versions":  [
+                                         "6.5pl"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5pl/README.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.legacy-doc.fe31cd68d221ccd9",
+                        "title":  "复核旧条目：策略动画 / Meff 与 Mcall",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-document-only",
+                        "legacyPath":  "6.5/04-数据表与资源/策略动画-Meff-Mcall.md",
+                        "known":  [
+                                      "旧条目已从正式知识树删除；路径和处置决定保留在 cleanup report。"
+                                  ],
+                        "needed":  [
+                                       "从对应一方源码或样本重新提取",
+                                       "绑定版本画像和样本",
+                                       "补齐地址种类、结构或 Hook/ABI 后再进入正式索引"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.old-kb-unported-claims",
+                        "title":  "复核旧知识库中未由三套一方源码证明的技术结论",
+                        "versions":  [
+                                         "6.5",
+                                         "6.5pl",
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "legacy-documents-only",
+                        "known":  [
+                                      "逐项处置见 sources/cleanup-report.json"
+                                  ],
+                        "needed":  [
+                                       "为每条地址绑定样本",
+                                       "补齐结构/ABI/原字节",
+                                       "去除开发记录和二手转述"
+                                   ],
+                        "sourceRefs":  [
+
+                                       ]
+                    },
+                    {
+                        "id":  "research.shared.consumable-effect-consumers",
+                        "title":  "消耗品 0x1A–0x3D 分发表、参数消费与效果闭环",
+                        "versions":  [
+                                         "6.5",
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "labels-and-sample-bytes-without-per-effect-runtime",
+                        "known":  [
+                                      "独立目录覆盖36个编号；用户标签、编辑器源码与样本原始字节已分别登记。",
+                                      "6.5 Star.e5 的25个消耗品样本可核对实际特效号及+0x15/+0x16参数原值，但样本名称不能独立证明执行行为。",
+                                      "原请求重复写0x28；目录采用0x28恢复SP，0x2B MP上升为仙酒样本支持的推定。"
+                                  ],
+                        "needed":  [
+                                       "对精确SHA的6.5/6.6目标EXE分别定位消耗品分发表，登记每个编号的入口、调用契约及参数宽度、单位和上下限。",
+                                       "用正负样本验证0x28恢复SP与0x2B MP上升，记录前后状态及副作用，不能仅凭目录名称消解冲突。",
+                                       "区分0x2C–0x30和0x35–0x39的数字显示策略与真实行为；补齐0x31–0x34及0x3A–0x3D的目标、技能/策略ID和材料消费规则。",
+                                       "逐编号完成静态消费者或运行时闭环后更新既有目录证据，不能把整个候选目录一次性升级为运行时事实。"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.items.consumable-catalog",
+                                           "src.items.user-confirmation",
+                                           "src.items.byte-evidence"
+                                       ]
+                    },
+                    {
+                        "id":  "research.shared.e5s-appearance-runtime-acceptance",
+                        "title":  "R/S存档同步后的人工读档与未知尾部兼容",
+                        "versions":  [
+                                         "6.4",
+                                         "6.5",
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "source-reviewed",
+                        "known":  [
+                                      "离线同步按变化人物、存档组、索引与统计SHA处理。"
+                                  ],
+                        "needed":  [
+                                       "在各精确画像中完成人工读档观察",
+                                       "证明未知扩容和旧尾部应跳过而非截断修复",
+                                       "多编辑器或外部改写冲突不被覆盖"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.local-review.b69907b927fb7718"
+                                       ],
+                        "priority":  "P1"
+                    },
+                    {
+                        "id":  "research.shared.eex-header-fields",
+                        "title":  "解析 EEX 头部与目录字段",
+                        "versions":  [
+                                         "6.5",
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "probe-only",
+                        "known":  [
+                                      "offset 0x00 为 45 45 58 00（EEX\\0）",
+                                      "现有读取器曾探测 0x04、0x0A、0x0E、0x12、0x16、0x1A"
+                                  ],
+                        "needed":  [
+                                       "为各字段建立多样本取值与实际目录的对应关系",
+                                       "确认字节序、计数语义、目录起点和记录宽度",
+                                       "在写回前补齐边界、长度和损坏样本测试"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.ccz.eex-reader"
+                                       ]
+                    },
+                    {
+                        "id":  "research.shared.effect-suffix-and-legacy-policy",
+                        "title":  "原生后缀消费者与旧直写策略的证据边界",
+                        "versions":  [
+                                         "6.5",
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "source-reviewed",
+                        "known":  [
+                                      "后缀项目目录为显示元数据；未证明独立原生后缀槽。",
+                                      "旧文档DirectUnrestricted不等于知识库canonical或自动写回权限。"
+                                  ],
+                        "needed":  [
+                                       "精确样本下原生显示函数/名称池引用和槽位结构",
+                                       "旧九概念稿与新类别值语义/聚合器ABI逐项交叉校正"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.local-review.6a87ddb5f3a41178"
+                                       ],
+                        "priority":  "P1"
+                    },
+                    {
+                        "id":  "research.shared.hybrid-raw-item-icon-geometry",
+                        "title":  "厚黑6.6混合资源 RAW Item.e5 几何与消费者",
+                        "versions":  [
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "sample-structure-only",
+                        "known":  [
+                                      "精确SHA样本A99DDD69的PE固定版本FilePrivatePart=6，尽管本地化文本为1,0,0,1，资源仍可使用Itemicon.dll。",
+                                      "E5/Item.e5具有126条RAW载荷，106条1024字节、20条1026字节；缺少标准图头，不应从总字节数或偶数条目推出63对图标。",
+                                      "当前已验证Itemicon.dll可读取171对16/32图片，作为资源选择回退；未知RAW原件保留。"
+                                  ],
+                        "needed":  [
+                                       "追踪对应EXE实际打开RAW Item的消费者、宽高、附加2字节含义、配对和透明规则。",
+                                       "绑定原始容器/样本SHA并提供逐项像素或游戏预览闭环，在此之前不开放该RAW图标读写或自动迁移转换。"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.data-manager.hybrid-icon-evidence",
+                                           "src.data-manager.image-profile",
+                                           "src.data-manager.image-codec-tests"
+                                       ]
+                    },
+                    {
+                        "id":  "research.shared.strategy-animation-secondary-composition",
+                        "title":  "Meff/Mcall 辅助图层、混合与游戏播放时序",
+                        "versions":  [
+                                         "6.5",
+                                         "6.6"
+                                     ],
+                        "status":  "open",
+                        "evidence":  "source-reviewed-partial",
+                        "known":  [
+                                      "20字节记录区、主平面索引、RAW8/嵌入BMP边界和附加palette可由源码/多样本识别。",
+                                      "部分播放记录+4参数非零时消费者读取次平面；record+3参与百分比透明混合调用链。两者不能简化为普通overlay；编辑器按已确认的位置/透明度预览，原场景背景和特殊辅助遮罩保留。",
+                                      "Weather的216×50四帧循环已有精确样本静态消费者证据，但完整游戏调用间隔/混合行为尚未运行时追踪。",
+                                      "6.5消费者将header+4除50得到tick；编辑器可观察的毫秒预览间隔不代表完整游戏线程调度。"
+                                  ],
+                        "needed":  [
+                                       "为不同Meff/Mcall样本绑定EXE消费者与记录+2、+4、+8..+19的坐标/透明/混合参数语义。",
+                                       "在隔离游戏运行中逐帧对比主/辅助平面、palette切换、循环/声音与时钟；不能用编辑器能解码代替游戏实际合成验收。",
+                                       "发现未知计数布局时保留原始载荷并以诊断降级，未确认前不开放辅助层参数写入。"
+                                   ],
+                        "sourceRefs":  [
+                                           "src.data-manager.image-animation",
+                                           "src.data-manager.image-weather-evidence",
+                                           "src.data-manager.image-animation-consumer-evidence",
+                                           "src.data-manager.image-animation-mixer-evidence",
+                                           "src.data-manager.image-animation-thread-evidence",
+                                           "src.data-manager.image-pixel-mix-evidence",
+                                           "src.data-manager.image-color-mix-evidence"
+                                       ]
+                    },
+                    {
+                        "id":  "research.65.option-array-terminology-20261204",
+                        "evidence":  "source-reviewed",
+                        "profile":  null,
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "known":  [
+                                      "本地知识库 0x501A65 是游戏设置开关数组，标签表 0x4BEEC0，工作副本 0x500FA4。",
+                                      "引擎知识库《剧本指令表》中的“参数下拉选项”是剧本编辑器字符串池，语义不同。"
+                                  ],
+                        "sourceRefs":  [
+                                           "src.local-kb-workspace-2026-12-04.39276272",
+                                           "src.speed-patch.engine-facts-20261204"
+                                       ],
+                        "status":  "open",
+                        "title":  "0x501A65 游戏设置开关数组与剧本编辑器参数下拉选项消歧",
+                        "needed":  [
+                                       "在引用“选项数组”时必须注明所属语境，避免把编辑器字符串池写回游戏设置开关。"
+                                   ]
+                    },
+                    {
+                        "id":  "research.65.engine-kb-addresses-20261204",
+                        "evidence":  "source-reviewed",
+                        "profile":  null,
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "known":  [
+                                      "外部 README 明确地址来自某个被魔改版本，地址不通用，仅作路标示例。",
+                                      "示例地址包括 0x4101D9、0x41301E、0x507800、0x500C3B、0x4CC600 等。"
+                                  ],
+                        "sourceRefs":  [
+                                           "src.local-kb-workspace-2026-12-04.D024F88B",
+                                           "src.local-kb-workspace-2026-12-04.0EF657A9",
+                                           "src.local-kb-workspace-2026-12-04.0D67211A",
+                                           "src.local-kb-workspace-2026-12-04.23CCE6F1"
+                                       ],
+                        "status":  "open",
+                        "title":  "引擎知识库示例 VA 的画像复核队列",
+                        "needed":  [
+                                       "在精确样本上逐字节复核后再建绑定画像的事实实体。",
+                                       "不得用本资料推翻已有 canonical 事实或作为补丁器默认配置。"
+                                   ]
+                    },
+                    {
+                        "id":  "research.65.skill-standard-addresses.ac37",
+                        "evidence":  "source-reviewed",
+                        "profile":  "profile.ccz65.standard-6.5.ac37",
+                        "versions":  [
+                                         "6.5"
+                                     ],
+                        "known":  [
+                                      "文档绑定 6.5 普通版样本 1,222,144 字节 / AC37AB3B990E418B4A2A47473CDC53DB1753A8089DBB8FC0229DE4CF01D020CD。",
+                                      "示例地址包括 0x4101D9、0x41301E、0x42518F、0x507800、0x500C3B、0x9E800/0x4CC600。"
+                                  ],
+                        "sourceRefs":  [
+                                           "src.local-kb-workspace-2026-12-04.13F27280"
+                                       ],
+                        "status":  "open",
+                        "title":  "特技标准写法中地址线索的画像复核队列",
+                        "needed":  [
+                                       "三基底与 AC37 样本不同，所有 VA 只能作为线索；落地前必须在目标画像逐字节复核。"
+                                   ]
+                    }
+                ]
 }

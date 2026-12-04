@@ -2,7 +2,31 @@
 
 <!-- GENERATED: tools/build_reference.py; DO NOT EDIT -->
 
-结构化事实来源：`6.4/data/patches/tongchou-type2-fix.json`
+结构化事实来源：`6.4/data/patches/merit-bonus-immediate-cf9d.json`、`6.4/data/patches/speed-patch-sites-cf9d.json`、`6.4/data/patches/tongchou-type2-fix.json`
+
+## 6.4 功勋加成必须写 push 立即数而不是操作码
+
+ID: `patch.64.merit-bonus-immediate.cf9d`；类型: `immediate-operand-only`；画像: `profile.ccz64.xisui.cf9d`；状态: `candidate`；证据: `static-verified+offline-regression`
+
+> 历史候选：用于查询、逆向和迁移设计。若站点缺少 `expectedBytes` 或完整指令边界，不得自动写入。
+
+| 地址 | 原字节 | 目标字节 | 写入方式 | 长度 | 完整指令边界 |
+|---|---|---|---|---:|---|
+| `0x0044D52F` (va) | `32` | `32` | immediate-operand-only | 1 | False |
+
+执行流：0x44D52E 是 push 0x32 的操作码 6A，必须保持；0x44D52F 是立即数 32（十进制 50）。写入功勋加成只改立即数，不能改 6A。
+
+## 6.4 战场 S 动作原地改写（七个 NOP + EB）
+
+ID: `patch.64.super-s-nop.cf9d`；类型: `instruction-rewrite`；画像: `profile.ccz64.xisui.cf9d`；状态: `candidate`；证据: `static-verified`
+
+> 历史候选：用于查询、逆向和迁移设计。若站点缺少 `expectedBytes` 或完整指令边界，不得自动写入。
+
+| 地址 | 原字节 | 目标字节 | 写入方式 | 长度 | 完整指令边界 |
+|---|---|---|---|---:|---|
+| `0x0042C4E8` (va) | `E8 46 66 FF FF 85 C0 75` | `90 90 90 90 90 90 90 EB` | instruction-prefix-terminal-transfer | 8 | False |
+
+执行流：八字节块抹掉 CALL 与 test/jcc，末字节 EB 复用 0x42C4F0 的 07 位移跳到 0x42C4F8 的 pop ebp; ret；第 8 字节是 jcc 前缀的替换，不能单独执行。
 
 ## 同仇 type=2：真实射程、专用次数与目标来源改造
 

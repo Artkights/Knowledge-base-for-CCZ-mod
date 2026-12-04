@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "entityType": "patch-recipe",
+  "profile": "profile.ccz64.xisui.cf9d",
+  "entries": [
+    {
+      "id": "patch.64.merit-bonus-immediate.cf9d",
+      "title": "6.4 功勋加成必须写 push 立即数而不是操作码",
+      "aliases": [
+        "0x44D52E",
+        "0x44D52F",
+        "merit-bonus-immediate",
+        "功勋分配闪退"
+      ],
+      "versions": [
+        "6.4"
+      ],
+      "profile": "profile.ccz64.xisui.cf9d",
+      "status": "candidate",
+      "evidence": "static-verified+offline-regression",
+      "kind": "immediate-operand-only",
+      "sites": [
+        {
+          "address": {
+            "kind": "va",
+            "value": "0x0044D52F",
+            "profile": "profile.ccz64.xisui.cf9d",
+            "evidence": "static-verified"
+          },
+          "expectedBytes": "32",
+          "replacementBytes": "32",
+          "overwriteLength": 1,
+          "writeMode": "immediate-operand-only",
+          "instructionBoundary": false,
+          "executionEffect": "0x44D52E 是 push 0x32 的操作码 6A，必须保持；0x44D52F 是立即数 32（十进制 50）。写入功勋加成只改立即数，不能改 6A。",
+          "relatedBytes": {
+            "0x0044D52E": "6A"
+          }
+        }
+      ],
+      "writePolicy": "候选补丁；默认 50 与原字节相同，不动设置时不产生写入。旧写法改 0x44D52E 会把 6A 32 重译码并导致功勋分配 +/- 崩溃；不得自动写入。",
+      "sourceRefs": [
+        "src.speed-patch.engine-facts-20261204"
+      ]
+    }
+  ]
+}

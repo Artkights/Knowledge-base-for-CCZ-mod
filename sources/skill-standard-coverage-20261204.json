@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "sourceRoot": "工具整合包/特技标准写法-20261204",
+  "snapshotPrefix": "sources/skill-standard-20261204",
+  "localFileCount": 1,
+  "inExistingSnapshotByPath": 0,
+  "inManifestByPath": 0,
+  "newTextFiles": 1,
+  "newTextFilePaths": [
+    "特技标准写法.md"
+  ],
+  "dedupedBySha256": 0,
+  "deduped": [],
+  "forbiddenBinaries": 0,
+  "forbiddenBinaryPaths": [],
+  "excludedArtifacts": [],
+  "excludedOther": [],
+  "snapshotOnlyFiles": 816,
+  "snapshotExcludedBinaries": 14,
+  "existingSnapshotReceipt": "sources/local-kb-snapshot-receipt-2026-11-21.json"
+}
